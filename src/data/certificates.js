@@ -23,6 +23,7 @@ export const tracks = [
 export const others = [
   { title: 'Blockchain Specialization', meta: 'University at Buffalo · Mar 2026', img: 'blockchain', pdf: 'blockchain-specialization', verify: VERIFY + 'specialization/5SZ36F1UQUD0' },
   { title: 'Google Prompting Essentials', meta: 'Google · Mar 2026', img: 'google-prompting-essentials', pdf: 'google-prompting-essentials', verify: VERIFY + 'specialization/QTQ6VMI3KSCC' },
+  { title: 'Microsoft Office Specialist: Excel Associate', meta: 'Microsoft · Certiport · Oct 2026', img: 'excel-associate', pdf: 'excel-associate' },
   { title: 'IT Specialist: Software Development', meta: 'Certiport · Nov 2025', img: 'softwaredev-cerrt', pdf: 'it-specialist-software-development' },
   { title: 'IT Specialist: Cybersecurity', meta: 'Certiport · May 2026', img: 'cybersec-cert', pdf: 'it-specialist-cybersecurity' },
   { title: 'IT Specialist: HTML and CSS', meta: 'Certiport · Nov 2025', img: 'html-css-cert', pdf: 'it-specialist-html-css' },
