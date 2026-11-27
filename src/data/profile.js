@@ -23,7 +23,7 @@ export const proof = [
 // todo: true rows show (with a dashed underline) only in development.
 export const facts = [
   { k: 'Studying', v: 'BS Computer Science, Bataan Peninsula State University' },
-  { k: 'Graduating', v: 'July 2027' },
+  { k: 'Graduating', v: 'August 2027' },
   { k: 'Grades', v: "GWA 1.4, Dean's Lister for 6 semesters" },
   { k: 'Languages', v: 'English, Filipino' },
   { k: 'Available', v: 'From December 2026, for an internship (OJT)' },
