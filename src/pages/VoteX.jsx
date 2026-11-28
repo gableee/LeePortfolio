@@ -14,7 +14,7 @@ const LINKS = [
 
 const FACTS = [
   ['What', 'Undergraduate thesis'],
-  ['My role', 'Sole developer, team of 3'],
+  ['My role', 'Project lead and sole developer, team of 3'],
   ['When', 'Jan – Sept 2026'],
   ['Status', <a key="live" href="https://vote-x.app">Live at vote-x.app</a>],
 ];
@@ -187,7 +187,7 @@ export default function VoteX() {
         <div className="cols">
           <div className="text">
             <p className="lede">VoteX is a complete piece of software, not a class demo. It covers every layer, from the database schema to the deployed app, tested end to end with many voter, candidate and admin accounts.</p>
-            <p>I was the only developer on a team of three. I designed and built the whole system, while my two teammates ran user testing and wrote the thesis documentation.</p>
+            <p>I led a team of three and was its only developer. I designed and built the whole system and set the plan, while my two teammates ran user testing and wrote the thesis documentation.</p>
             <p>Four layers, each with one job, so a slow model or a busy blockchain never stops someone from voting. <Link to="/#projects">Explore the interactive diagram</Link>.</p>
           </div>
           <div className="card eng">

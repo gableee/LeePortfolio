@@ -1,9 +1,9 @@
 // Projects shown on the home page. Story pages (VoteX, LIWANAG) live in src/pages.
 
 export const votex = {
-  label: 'Thesis · sole developer on a team of 3 · Jan–Sept 2026',
+  label: 'Thesis · project lead and sole developer, team of 3 · Jan–Sept 2026',
   url: 'https://vote-x.app',
-  line: 'An election platform I designed, built and shipped end to end as the only developer on my thesis team. It is deployed and live, was evaluated by 110 people, and includes an AI pipeline that reads voter feedback.',
+  line: 'An election platform I designed, built and shipped end to end as project lead and the only developer on my thesis team. It is deployed and live, was evaluated by 110 people, and includes an AI pipeline that reads voter feedback.',
   scope: ['React front end', 'Node.js REST API', 'PostgreSQL schema', 'Auth and user roles', 'Audit logging', 'Blockchain vote ledger (Sepolia testnet)', 'AI sentiment pipeline', 'LLM with automatic fallback', 'Deployed and live', 'Evaluated by 110 users'],
   stats: [
     { big: '110', small: 'people evaluated it' },

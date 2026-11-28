@@ -13,7 +13,7 @@ export const profile = {
 
 // The strip under the hero: one glance, five reasons to keep reading.
 export const proof = [
-  { big: 'Sole developer', small: 'of VoteX, live at vote-x.app' },
+  { big: 'Project lead', small: 'and sole developer of VoteX, live at vote-x.app' },
   { big: '110 evaluators', small: 'rated VoteX 4.06 out of 5' },
   { big: 'Top 10 of 70+ teams', small: 'national CS & IT competition' },
   { big: 'GWA 1.4', small: "Dean's Lister, 6 semesters" },
