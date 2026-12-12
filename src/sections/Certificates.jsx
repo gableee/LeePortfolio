@@ -1,39 +1,41 @@
-import { certItem, others, tracks } from '../data/certificates';
+import { certificateGroups, certItem, featuredCertificates } from '../data/certificates';
 import { useLightbox } from '../lib/shared';
 
-export default function Certificates() {
+function Certificate({ certificate }) {
   const open = useLightbox();
+  const item = certItem(certificate);
+  return (
+    <button
+      type="button"
+      className={certificate.label ? 'card' : undefined}
+      aria-haspopup="dialog"
+      onClick={() => open(item)}
+    >
+      {certificate.label && <span className="label">{certificate.label}</span>}
+      <img src={item.img} alt="" loading="lazy" />
+      <b>{item.title}</b>
+      <small>{item.meta}</small>
+      {certificate.label && <span className="view">View certificate →</span>}
+    </button>
+  );
+}
+
+export default function Certificates() {
   return (
     <section id="certificates" className="sec">
       <div className="sec-head">
         <h2>Certificates</h2>
-        <p className="intro">I finished five machine learning courses between March and August 2026, while building VoteX. Click any certificate to see it full size or verify it on Coursera.</p>
+        <p className="intro">Selected credentials in software development, machine learning and AI. Open a certificate to view its PDF or verify it where available.</p>
       </div>
-      <div className="tracks">
-        {tracks.map(tr => (
-          <div className="track" key={tr.name}>
-            <div className="track-head"><b>{tr.name}</b><span className="label">{tr.by}</span></div>
-            <div className="stops">
-              {tr.stops.map(s => s.upNext ? (
-                <button key={s.title} className="stop upnext" disabled>
-                  <div className="thumb">up next</div><time>{s.date}</time><span>{s.title}</span>
-                </button>
-              ) : (
-                <button key={s.title} className="stop" onClick={() => open(certItem(s))} aria-label={`View certificate: ${s.title}`}>
-                  <div className="thumb"><img src={`/certs/${s.img}.jpg`} alt="" loading="lazy" /></div>
-                  <time>{s.date}</time><span>{s.title}</span>{s.done && <em>{s.done}</em>}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
+      <div className="cert-featured">
+        {featuredCertificates.map(c => <Certificate key={c.pdf} certificate={c} />)}
       </div>
-      <div className="others">
-        {others.map(c => (
-          <button key={c.title} className="other" onClick={() => open(certItem(c))}>
-            <img src={`/certs/${c.img}.jpg`} alt="" loading="lazy" />
-            <div><b>{c.title}</b><small>{c.meta}</small></div>
-          </button>
+      <div className="cert-groups">
+        {certificateGroups.map(({ name, certificates }) => (
+          <details key={name}>
+            <summary>{name}<small>{certificates.length} more</small></summary>
+            {certificates.map(c => <Certificate key={c.pdf} certificate={c} />)}
+          </details>
         ))}
       </div>
     </section>
