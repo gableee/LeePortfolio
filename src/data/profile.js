@@ -67,7 +67,6 @@ export const journey = [
 ];
 
 export const upNext = [
-  { title: 'Structuring Machine Learning Projects', text: 'Course 3 of the Deep Learning Specialization.' },
   { title: 'RAG and agents, built from scratch', text: 'The next phases of Eryysyn: retrieval, evaluation, then LangGraph agents.' },
   { title: 'An ML or AI engineering internship', text: 'The start of growing into an AI engineer across machine learning, deep learning and LLM applications. Maybe on your team.' },
 ];

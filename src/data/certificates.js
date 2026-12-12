@@ -15,7 +15,6 @@ export const tracks = [
     stops: [
       { title: 'Neural Networks and Deep Learning', date: 'Jul 15, 2026', img: 'neural-networks-and-deep-learning', pdf: 'neural-networks-and-deep-learning', verify: VERIFY + 'FEDXGJTPV7D3' },
       { title: 'Improving Deep Neural Networks', date: 'Aug 17, 2026', img: 'improving-deep-neural-networks', pdf: 'improving-deep-neural-networks', verify: VERIFY + '41BY4UN442G5' },
-      { title: 'Structuring ML Projects', date: 'Next', upNext: true },
     ],
   },
 ];
