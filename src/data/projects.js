@@ -1,21 +1,20 @@
 // Projects shown on the home page. Story pages (VoteX, LIWANAG) live in src/pages.
 
 export const votex = {
-  label: 'Thesis · project lead and sole developer, team of 3 · Jan–Sept 2026',
+  label: 'Undergraduate thesis · Jan–Sept 2026',
   url: 'https://vote-x.app',
-  line: 'An election platform I designed, built and shipped end to end as project lead and the only developer on my thesis team. It is deployed and live, was evaluated by 110 people, and includes an AI pipeline that reads voter feedback.',
-  scope: ['React front end', 'Node.js REST API', 'PostgreSQL schema', 'Auth and user roles', 'Audit logging', 'Blockchain vote ledger (Sepolia testnet)', 'AI sentiment pipeline', 'LLM with automatic fallback', 'Deployed and live', 'Evaluated by 110 users'],
-  stats: [
-    { big: '110', small: 'people evaluated it' },
-    { big: '4.06 / 5', small: 'their average rating' },
-    { big: 'Live', small: 'at vote-x.app' },
-  ],
+  line: 'As project lead and sole developer on a three-person team, I built a student election platform. Voters can confirm their ballots were recorded. Organisers can track results and analyse feedback.',
+  dashboard: {
+    img: '/frames/VX_Dashboard.jpg',
+    title: 'VoteX election dashboard showing candidate rankings, vote totals and turnout over time',
+    figure: true,
+  },
   // the clickable system diagram: boxes, which edges light up, and the clip each one plays
   nodes: [
     { x: 40, y: 142, title: 'VoteX app', sub: 'React · CSS', edges: [0], video: 'VX_BrowseCandidates', head: 'Voters compare candidates, then vote', text: 'Students sign in, compare candidates side by side, cast a ballot and leave feedback.', chapter: 'journey' },
     { x: 290, y: 142, title: 'Election API', sub: 'Node.js · REST', edges: [0, 1, 2], video: 'VX_FileCandidacy', head: 'One service for the whole election', text: 'Setup, candidacy filing, voting and results all go through one Node.js API, with separate access for admins, voters and candidates.', chapter: 'architecture' },
     { x: 560, y: 47, title: 'Election data', sub: 'Supabase · Postgres', edges: [1, 3, 5], video: 'VX_VoterPulse', head: 'Data built for audits', text: 'Elections, candidates, ballots and feedback live in PostgreSQL, with an audit log on every admin action.', chapter: 'architecture' },
-    { x: 560, y: 237, title: 'Sentiment model', sub: 'GPT-OSS 20B · DeepSeek fallback', edges: [2, 4], video: 'VX_SentimentAn', head: 'An AI model reads every comment', text: 'Each voter comment is scored from -1 to 1, placed in one of five tiers, and tagged with what voters care about, like honesty or keeping promises.', chapter: 'sentiment' },
+    { x: 560, y: 237, title: 'Sentiment model', sub: 'GPT-OSS 20B · DeepSeek fallback', short: 'GPT-OSS 20B', edges: [2, 4], video: 'VX_SentimentAn', head: 'An AI model reads every comment', text: 'Each voter comment is scored from -1 to 1, placed in one of five tiers, and tagged with what voters care about, like honesty or keeping promises.', chapter: 'sentiment' },
     { x: 810, y: 47, title: 'Public ledger', sub: 'Solidity · Sepolia', edges: [3], video: 'VX_BchainExplo', head: 'Ballots anyone can audit', text: 'Each ballot gets a fingerprint published on the Ethereum Sepolia testnet. Change one vote and its fingerprint stops matching.', chapter: 'ledger' },
     { x: 810, y: 237, title: 'Admin dashboard', sub: 'Results · forecast', edges: [4, 5], video: 'VX_Dashboard', head: 'Live results for organisers', text: 'Turnout by hour, rankings per position and what voters are saying, refreshed every 20 seconds.', chapter: 'organisers' },
   ],

@@ -6,26 +6,34 @@ import AutoVideo from '../components/AutoVideo';
 import Logo from '../components/Logo';
 import Todo from '../components/Todo';
 import Schematic from './Schematic';
+import VoteXTour from '../components/VoteXTour';
 
 function VoteX() {
+  const open = useLightbox();
   return (
     <article className="vx">
-      <div className="vx-head">
+      <div className="vx-overview">
         <div>
+          <p className="label">{votex.label}</p>
           <h3>VoteX</h3>
-          <p className="label">{votex.label} · <a href={votex.url}>vote-x.app</a></p>
-          <p className="line">{votex.line}</p>
+          <p>{votex.line}</p>
+          <p className="vx-result"><b>4.06 / 5</b> from 100 students and 10 IT professionals</p>
+          <div className="vx-actions">
+            <VoteXTour />
+            <Link className="pen" to="/votex">Read case study</Link>
+          </div>
+          <p className="vx-access">Sign-in requires a school-issued account. <a href={votex.url}>Visit VoteX ↗</a></p>
         </div>
-        <Link className="pen solid" to="/votex">Read the VoteX story</Link>
+        <button type="button" className="frame zoom" onClick={() => open(votex.dashboard)}
+          aria-label="Enlarge the VoteX election dashboard">
+          <img src={votex.dashboard.img} alt={votex.dashboard.title} width="1280" height="720" loading="lazy" />
+        </button>
       </div>
-      <div className="scope">
-        <span className="label">What I built</span>
-        <ul>{votex.scope.map(s => <li key={s}>{s}</li>)}</ul>
+      <div className="vx-architecture">
+        <h4>How VoteX works</h4>
+        <p className="label">React → Node.js REST API → PostgreSQL</p>
       </div>
       <Schematic />
-      <div className="stats">
-        {votex.stats.map(s => <div key={s.small}><b>{s.big}</b><span>{s.small}</span></div>)}
-      </div>
     </article>
   );
 }
@@ -198,7 +206,7 @@ export default function Projects({ roadmap }) {
     <section id="projects" className="sec">
       <div className="sec-head">
         <h2>Projects</h2>
-        <p className="intro">What I've built, shown working. Each one has a full story one click away.</p>
+        <p className="intro">Explore the apps I’ve built, the decisions behind them and the code I’ve shared.</p>
       </div>
       <VoteX />
       <Fraud />

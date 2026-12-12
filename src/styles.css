@@ -287,11 +287,18 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 #arrow path{fill:var(--ink-2)}
 .node{cursor:pointer}
 .node rect{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;transition:fill .2s}
-.node:hover rect,.node.on rect{fill:var(--hl)}
+.node.on rect{fill:var(--hl)}
 .node.on rect{stroke-width:2.5}
 .node:focus{outline:none} .node:focus-visible rect{stroke:var(--blue);stroke-width:3}
 .node .t{font:600 16px var(--sans);fill:var(--ink)}
-.node.on .t,.node:hover .t{fill:var(--hl-ink)}
+.node.on .t{fill:var(--hl-ink)}
+.node.on .s{fill:var(--hl-ink)}
+.mouse-hint{display:none}
+@media (min-width:901px) and (any-hover:hover){
+  .mouse-hint{display:inline}
+  .tap-hint{display:none}
+  .node:hover rect{stroke-width:2.5}
+}
 .node .s{font:400 12px var(--mono);fill:var(--ink-2)}
 .detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding:20px;border-top:1.5px solid var(--ink);align-items:center}
 .detail .frame{padding:6px}
@@ -300,7 +307,6 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 .detail p{color:var(--ink-2);margin-top:10px}
 .detail .linkbtn{display:inline-block;margin-top:12px}
 .swap{animation:swap .4s ease both} @keyframes swap{from{opacity:0;transform:translateY(6px)}}
-.vx .stats{margin-top:24px}
 
 /* ---------- other projects ---------- */
 .more{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:56px;align-items:start}
@@ -377,11 +383,29 @@ a.tile:hover{background:var(--hl);color:var(--hl-ink)}
 .tools{margin-top:22px;color:var(--ink-2);font-size:15.5px}
 .tools .label{margin-right:12px}
 
-/* ---------- VoteX scope ---------- */
-.scope{margin-top:18px}
-.scope ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.scope li{font-size:14px;padding:6px 12px 6px 28px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);position:relative}
-.scope li::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:4px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:translateY(-70%) rotate(-45deg)}
+/* ---------- VoteX overview ---------- */
+.vx-overview{display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:clamp(24px,4vw,56px)}
+.vx-overview>div>h3{font-size:clamp(36px,3.4vw,46px);letter-spacing:-.03em;margin:10px 0 14px}
+.vx-result{margin-top:18px;color:var(--ink-2);font-size:15px}
+.vx-result b{font:600 18px var(--display);color:var(--ink);white-space:nowrap}
+.vx-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vx-actions>.pen{display:inline-flex;align-items:center;min-height:44px;gap:6px}
+.vx-access{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.vx-access a{white-space:nowrap}
+.vx-architecture{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:48px}
+.vx .schematic{margin-top:16px}
+.component-picker{display:none}
+@media (max-width:900px){
+  .vx-overview{grid-template-columns:minmax(0,1fr)}
+  .schematic .scroller{display:none}
+  .schematic .hint{padding:18px 16px 12px}
+  .component-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 18px}
+  .component-picker button{min-height:44px;padding:6px;border:1px solid var(--line-2);border-radius:6px;background:var(--paper);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+  .component-picker button[aria-pressed=true]{background:var(--hl);color:var(--hl-ink);border-color:var(--ink)}
+}
+@media (max-width:390px){
+  .vx-actions>.pen{padding-inline:10px}
+}
 
 /* ---------- certificates ---------- */
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px}

@@ -11,8 +11,9 @@ export default function AutoVideo({ name, label, eager = false }) {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !userPaused.current) v.play().catch(() => {});
+      if (e.intersectionRatio >= 0.35 && !motion.matches && !userPaused.current) v.play().catch(() => {});
       else v.pause();
     }, { threshold: 0.35 });
     io.observe(v);
