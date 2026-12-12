@@ -454,8 +454,12 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 .log li::before{content:"";position:absolute;left:-6.5px;top:.55em;width:11px;height:11px;border-radius:50%;background:var(--ink)}
 .log time{position:absolute;right:calc(100% + 22px);top:.15em;white-space:nowrap;font:500 13px var(--mono);color:var(--ink-2)}
 .log span{display:block;color:var(--ink-2);font-size:15.5px}
+.earlier{border-top:1px solid var(--line-2)}
+.earlier summary{cursor:pointer;color:var(--blue);font-weight:600;padding:12px 0}
+.earlier summary:hover{text-decoration:underline;text-underline-offset:3px}
+.earlier .log{margin-top:20px}
 .upnext-card{position:sticky;top:100px}
-.upnext-card h4{display:flex;justify-content:space-between;align-items:baseline}
+.upnext-card h3{font:600 18px/1.35 var(--sans);letter-spacing:normal}
 .upnext-card ul{list-style:none;padding:0;margin-top:6px}
 .upnext-card li{padding:12px 0 12px 22px;border-top:1px dashed var(--line);position:relative}
 .upnext-card li::before{content:"";position:absolute;left:0;top:1.05em;width:10px;height:10px;border-radius:50%;border:1.5px dashed var(--red)}

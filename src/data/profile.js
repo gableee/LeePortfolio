@@ -54,12 +54,15 @@ export const beyond = [
 ];
 
 export const journey = [
-  { when: 'Nov 2026', title: 'Started Eryysyn', text: 'An AI research platform, built in nine phases.' },
-  { when: 'Nov 2026', title: 'Published a fraud detection pipeline', text: 'XGBoost, MLflow, FastAPI and Docker.' },
-  { when: 'Sept 2026', title: 'Finished VoteX', text: 'Evaluated by 110 people, rated 4.06 out of 5.' },
+  { when: 'Nov 2026', title: 'Building Eryysyn', text: 'I’m building a research tool that searches documents and cites the sources behind each answer.' },
+  { when: 'Nov 2026', title: 'Published a fraud detection API', text: 'I trained and evaluated a model, then packaged it as a FastAPI service in Docker.' },
+  { when: 'Sept 2026', title: 'Led development of VoteX', text: 'As the sole developer on a team of three, I built the React interface, API and database, then deployed the platform.' },
   { when: 'Jun 2026', title: 'Completed the Machine Learning Specialization', text: 'Stanford and DeepLearning.AI.' },
-  { when: 'May 2026', title: 'SiKAPTala: Top 10 of 70+ teams', text: 'National CS and IT competition. Our team enhanced AGAPAY, a medication companion app.' },
-  { when: 'Oct 2025', title: 'LIWANAG at the Kahanga-Hackathon', text: 'Built the React front end. One of 10 teams, out of 22, selected to present.' },
+  { when: 'May 2026', title: 'Placed in the top 10 of 70+ teams at SiKAPTala', text: 'I helped our team decide which AGAPAY features to prioritise during the five-day national hackathon.' },
+  { when: 'Oct 2025', title: 'Built the LIWANAG frontend', text: 'I mapped light readings in React. Our team was one of 10 out of 22 selected to present at the Kahanga-Hackathon.' },
+];
+
+export const earlierJourney = [
   { when: 'Feb 2025', title: 'Learned front-end development on Scrimba', text: 'Worked through most of the front-end course in three months, alongside school.' },
   { when: '2023 – 2024', title: 'Communication Director, Angatleta Sports Bataan', text: 'Ran communications and sponsor outreach, helped organise a community league, and coached youth volleyball.' },
   { when: 'Aug 2023', title: 'Started BS Computer Science at BPSU', text: "Now in fourth year, GWA 1.4, Dean's Lister for 6 semesters." },
@@ -67,6 +70,6 @@ export const journey = [
 ];
 
 export const upNext = [
-  { title: 'RAG and agents, built from scratch', text: 'The next phases of Eryysyn: retrieval, evaluation, then LangGraph agents.' },
-  { title: 'An ML or AI engineering internship', text: 'The start of growing into an AI engineer across machine learning, deep learning and LLM applications. Maybe on your team.' },
+  { title: 'Full-stack roles and ML / AI internships', text: 'Available from December 2026, remotely or on-site in Metro Manila.' },
+  { title: 'Eryysyn', text: 'Improve document retrieval and check how well answers match the sources they cite.' },
 ];
