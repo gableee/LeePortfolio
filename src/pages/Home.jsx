@@ -5,14 +5,14 @@ import useEryysyn from '../lib/useEryysyn';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import Hero from '../sections/Hero';
-import About from '../sections/About';
 import Projects from '../sections/Projects';
-import GitHubActivity from '../sections/GitHubActivity';
 import Skills from '../sections/Skills';
-import Certificates from '../sections/Certificates';
 import Journey from '../sections/Journey';
+import About from '../sections/About';
+import GitHubActivity from '../sections/GitHubActivity';
+import Certificates from '../sections/Certificates';
 
-const LINKS = ['About', 'Projects', 'GitHub', 'Skills', 'Certificates', 'Journey', 'Contact']
+const LINKS = ['Projects', 'Skills', 'Journey', 'About', 'GitHub', 'Certificates', 'Contact']
   .map(label => ({ label, href: '#' + label.toLowerCase() }));
 
 export default function Home() {
@@ -25,12 +25,12 @@ export default function Home() {
       <Nav links={LINKS} spy />
       <main className="wrap" id="main">
         <Hero roadmap={roadmap} />
-        <About />
         <Projects roadmap={roadmap} />
-        <GitHubActivity calendar={calendar} commits={commits} updated={updated} />
         <Skills />
-        <Certificates />
         <Journey />
+        <About />
+        <GitHubActivity calendar={calendar} commits={commits} updated={updated} />
+        <Certificates />
       </main>
       <Footer home />
     </>
