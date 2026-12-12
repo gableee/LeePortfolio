@@ -8,7 +8,7 @@ export const profile = {
   resume: '/Lee_Gabriel_Isidro_Resume.pdf',
   cv: '/Lee_Gabriel_Isidro_CV.pdf',
   photo: '/me.jpg',
-  lede: 'Fourth-year Computer Science student who designs, builds and ships full-stack software, and is now bringing machine learning into it.',
+  lede: 'I built VoteX, an election platform, from the React interface to the Node.js API and PostgreSQL database.',
 };
 
 // The strip under the hero: one glance, five reasons to keep reading.

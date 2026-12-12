@@ -24,7 +24,7 @@ export default function Home() {
       <a className="skip" href="#main">Skip to content</a>
       <Nav links={LINKS} spy />
       <main className="wrap" id="main">
-        <Hero commits={commits} roadmap={roadmap} />
+        <Hero roadmap={roadmap} />
         <About />
         <Projects roadmap={roadmap} />
         <GitHubActivity calendar={calendar} commits={commits} updated={updated} />

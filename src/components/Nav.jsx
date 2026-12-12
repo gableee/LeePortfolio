@@ -21,6 +21,18 @@ export default function Nav({ links, spy = false, progress = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(null);
   const bar = useRef(null);
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
+  const nav = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = e => {
+      if (!nav.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [open]);
 
   useEffect(() => {
     const on = () => {
@@ -43,10 +55,23 @@ export default function Nav({ links, spy = false, progress = false }) {
   }, [spy, links]);
 
   return (
-    <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
+    <nav ref={nav} className={`nav${scrolled ? ' scrolled' : ''}`}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}
+      onKeyDown={e => {
+        if (open && e.key === 'Escape') {
+          setOpen(false);
+          menuButton.current.focus();
+        }
+      }}
+    >
       <div className="wrap">
-        <Link className="home" to="/">{profile.name}</Link>
-        <div className="links">
+        <Link className="home" to="/" onClick={() => setOpen(false)}>{profile.name}</Link>
+        <button type="button" ref={menuButton} className="pen menu-toggle"
+          aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
+          {open ? 'Close' : 'Menu'}
+        </button>
+        <div id="nav-links" className={open ? 'links open' : 'links'}
+          onClick={e => { if (e.target.closest('a')) setOpen(false); }}>
           {links.map(l => l.href.startsWith('#')
             ? <a key={l.href} href={l.href} aria-current={current === l.href.slice(1) ? 'location' : undefined}>{l.label}</a>
             : <Link key={l.href} to={l.href}>{l.label}</Link>)}

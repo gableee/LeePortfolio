@@ -1,15 +1,6 @@
 import { profile, proof } from '../data/profile';
-import { ago } from '../lib/useGitHub';
 
-function LatestCommit({ commits }) {
-  if (commits === undefined) return <span className="now-commit">Loading my latest commit…</span>;
-  if (commits === 'error') return <span className="now-commit"><a href={profile.githubUrl}>See my latest commits on GitHub</a></span>;
-  if (!commits.length) return <span className="now-commit">Most recent work is in private repositories.</span>;
-  const c = commits[0];
-  return <span className="now-commit">Latest commit: <a href={c.url}>{c.msg}</a> · {ago(c.when)}</span>;
-}
-
-export default function Hero({ commits, roadmap }) {
+export default function Hero({ roadmap }) {
   const now = roadmap.now;
   return (
     <>
@@ -19,24 +10,30 @@ export default function Hero({ commits, roadmap }) {
             <figure className="photo"><img src={profile.photo} alt={`Portrait of ${profile.name}`} width="320" height="320" /></figure>
             <h1>{profile.name}</h1>
           </div>
+          <p className="hero-role">Full-Stack Software Engineer</p>
           <p className="lede">{profile.lede}</p>
           <div className="ctas">
-            <a className="pen solid" href={profile.resume} target="_blank" rel="noopener noreferrer">View résumé</a>
-            <a className="pen" href={profile.cv} target="_blank" rel="noopener noreferrer">Full CV</a>
-            <a className="pen" href={`mailto:${profile.email}`}>Email me</a>
-            <a className="pen" href={profile.githubUrl}>GitHub</a>
-            <a className="pen" href={profile.linkedin}>LinkedIn</a>
+            <a className="pen solid" href="#projects">View projects ↓</a>
+            <a className="pen" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
+          </div>
+          <div className="hero-links">
+            <a href={`mailto:${profile.email}`}>Email me</a>
+            <a href={profile.githubUrl}>GitHub</a>
+            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.cv} target="_blank" rel="noopener noreferrer">Full CV</a>
           </div>
         </div>
         <aside className="card now" aria-label="What I'm doing right now">
           <h4><span className="live-dot" aria-hidden="true" />Right now</h4>
           <dl>
             <dt>Building</dt>
-            <dd><b>Eryysyn</b>, an AI research platform that answers questions from your own documents, with citations. {now && <>Now on <a href="#eryysyn">phase {now.n} of {roadmap.last}: {now.name}</a>.</>}<LatestCommit commits={commits} /></dd>
+            <dd><a href="#eryysyn">Eryysyn</a>, an AI research platform that answers questions from your documents with citations. {now && <>Current focus: {now.name}.</>}</dd>
+            <dt>Studying</dt>
+            <dd>Fourth-year Computer Science student at Bataan Peninsula State University.</dd>
             <dt>Looking for</dt>
-            <dd>An ML / AI engineering internship (OJT), or a full-stack role. <b>Available from December 2026</b>, remote or on-site.</dd>
+            <dd>A full-stack role or an ML / AI internship (OJT). <b>Available from December 2026.</b></dd>
             <dt>Based in</dt>
-            <dd>Bataan, Philippines. Open to on-site work anywhere in Metro Manila: Taguig (BGC), Makati, Pasig, Quezon City and more.</dd>
+            <dd>Bataan, Philippines. Open to remote work or on-site roles in Metro Manila.</dd>
           </dl>
         </aside>
       </header>
