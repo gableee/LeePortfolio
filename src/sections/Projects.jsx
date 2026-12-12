@@ -201,7 +201,7 @@ function More() {
         <div className="body">
           <p className="label">SiKAPTala 2026 · Top 10 of 70+ teams</p>
           <h3>AGAPAY</h3>
-          <p>A medication companion app our team enhanced in a five-day national hackathon. I shaped the feature plan and aligned it with the competition theme.</p>
+          <p>Our team enhanced this medication companion app for SiKAPTala. I helped prioritise features that fit the competition theme.</p>
           <button className="linkbtn go" onClick={() => open(certItem(hackathonCert))}>View certificate</button>
         </div>
       </div>

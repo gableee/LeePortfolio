@@ -8,13 +8,13 @@ export default function About() {
       <div className="about">
         <div className="story">
           <h2>About me</h2>
-          <p className="big">I'm a full-stack developer who got hooked on machine learning.</p>
-          <p>I started on the front end, building interfaces in React. Then I moved to the back end to understand what happens behind them: APIs, databases and sign-in. Doing both is how I became a full-stack developer.</p>
-          <p>While building projects, I started exploring machine learning and deep learning, and I was fascinated: instead of writing every rule yourself, you let the data teach the model. It came together in my thesis, VoteX, a full election system with an AI model reading voter feedback, which I built as the only developer on a team of three.</p>
-          <p>While building VoteX, I also finished the Machine Learning Specialization and two deep learning courses, one after another from March to August 2026. Because I can build the whole application around a model, what I train doesn't have to stay in a notebook.</p>
+          <p className="big">I’m Lee, a full-stack software engineer drawn to machine learning and AI.</p>
+          <p>I started with React because I liked seeing an idea take shape on screen. Then I wanted to know where the data came from, who could change it and what happened when something went wrong. Those questions led me to backend development.</p>
+          <p>What fascinates me about machine learning is that a model can learn patterns from examples. I want to bring that together with my full-stack experience, from training and evaluating a model to building the interface where someone uses its predictions.</p>
+          <p>I’ve also coached young volleyball players in Bataan. One skill I value on the court and on an engineering team is explaining an idea in a way that makes sense to the person listening.</p>
         </div>
         <aside className="card facts-card">
-          <h4>Quick facts</h4>
+          <h3>Quick facts</h3>
           <dl>
             {shown.map(f => [
               <dt key={f.k + 't'}>{f.k}</dt>,
@@ -25,7 +25,7 @@ export default function About() {
       </div>
 
       <div className="beyond">
-        <h3>Outside the classroom</h3>
+        <h3>Leadership &amp; teamwork</h3>
         <div className="beyond-row">
           {beyond.map(b => (
             <div className="card" key={b.title}><p className="label">{b.when}</p><h4>{b.url ? <a className="plain-link" href={b.url} target="_blank" rel="noopener noreferrer">{b.title}</a> : b.title}</h4><ul className="points">{b.points.map(p => <li key={p}>{p}</li>)}</ul></div>

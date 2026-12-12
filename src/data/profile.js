@@ -28,27 +28,22 @@ export const facts = [
   { k: 'Languages', v: 'English, Filipino' },
   { k: 'Available', v: 'From December 2026, for an internship (OJT)' },
   { k: 'Work setup', v: 'Remote, or on-site anywhere in Metro Manila' },
-  { k: 'Off-screen', v: 'Volleyball' },
 ];
 
 export const beyond = [
   {
     when: 'Aug 2023 – Aug 2024', title: 'Communication Director, Angatleta Sports Bataan', url: 'https://www.facebook.com/AngatletaSportsPilipinas',
     points: [
-      'Led communications on a 3.5k-follower Facebook page for a 50+ member volleyball organisation',
-      'Wrote sponsorship emails and proposals to current and prospective sponsors',
-      'Organised events with UAAP teams, including an exhibition game against Ateneo and an All-Stars match',
-      'Helped organise a season-long community volleyball league',
-      'Coached at the Angatleta School of Volleyball, a program for 25 enrolled youth',
-      'Raised funds through ticket and T-shirt sales for a public high school restroom',
+      'Led communications for a volleyball organisation with over 50 members, managed its 3,500-follower Facebook page and wrote sponsorship proposals.',
+      'Organised an exhibition match against Ateneo. For a separate All-Stars game, we invited standout players from different universities individually.',
+      'Coached in a youth programme with 25 players and helped raise funds for a public school restroom through ticket and T-shirt sales.',
     ],
   },
   {
     when: 'May 2026', title: 'SiKAPTala National CS & IT Competition',
     points: [
-      'Placed Top 10 of 70+ teams',
-      'Enhanced AGAPAY, a medication companion app, with my team',
-      'Shaped the feature plan and aligned the app with the competition theme',
+      'Our team placed in the top 10 of more than 70 teams.',
+      'With little time to prepare for the pitch, I helped the team choose which features of AGAPAY, our medication companion app, to highlight.',
     ],
   },
 ];
@@ -58,7 +53,7 @@ export const journey = [
   { when: 'Nov 2026', title: 'Published a fraud detection API', text: 'I trained and evaluated a model, then packaged it as a FastAPI service in Docker.' },
   { when: 'Sept 2026', title: 'Led development of VoteX', text: 'As the sole developer on a team of three, I built the React interface, API and database, then deployed the platform.' },
   { when: 'Jun 2026', title: 'Completed the Machine Learning Specialization', text: 'Stanford and DeepLearning.AI.' },
-  { when: 'May 2026', title: 'Placed in the top 10 of 70+ teams at SiKAPTala', text: 'I helped our team decide which AGAPAY features to prioritise during the five-day national hackathon.' },
+  { when: 'May 2026', title: 'Placed in the top 10 of 70+ teams at SiKAPTala', text: 'With little time between selection and the pitch, I helped our team decide which AGAPAY features to highlight.' },
   { when: 'Oct 2025', title: 'Built the LIWANAG frontend', text: 'I mapped light readings in React. Our team was one of 10 out of 22 selected to present at the Kahanga-Hackathon.' },
 ];
 
