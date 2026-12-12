@@ -1,35 +1,34 @@
-// Skills grouped by how much I've actually used them, each with its evidence.
 // icon = file name in /public/icons (simple-icons), or null for no logo.
-export const levels = [
+export const skillGroups = [
   {
-    name: 'Confident', dots: 3, sub: 'Used in shipped work',
+    tag: 'Interface', name: 'Frontend', sub: 'Maps, dashboards and voting flows',
     items: [
       { name: 'React', icon: 'react', where: 'VoteX, LIWANAG' },
       { name: 'JavaScript and TypeScript', icon: 'typescript', where: 'VoteX, LIWANAG' },
       { name: 'HTML and CSS', icon: 'css3', where: 'VoteX · Certiport certified' },
       { name: 'Tailwind CSS', icon: 'tailwindcss', where: 'Portfolio and side projects' },
-      { name: 'Git and GitHub', icon: 'git', where: 'Daily, 500+ contributions this year' },
+      { name: 'Git and GitHub', icon: 'git', where: 'Version control across projects' },
     ],
   },
   {
-    name: 'Comfortable', dots: 2, sub: 'Used in projects, still deepening',
+    tag: 'Systems', name: 'Backend & data', sub: 'APIs, storage and deployment',
     items: [
-      { name: 'Python', icon: 'python', where: 'Fraud detection, Eryysyn, ML coursework' },
       { name: 'Node.js and REST APIs', icon: 'nodedotjs', where: 'VoteX API and background sentiment jobs' },
       { name: 'PostgreSQL and Supabase', icon: 'postgresql', where: 'VoteX schema and migrations' },
       { name: 'FastAPI', icon: 'fastapi', where: 'Fraud detection API' },
-      { name: 'LLM APIs', icon: 'openai', where: 'GPT-OSS 20B via Groq, DeepSeek as fallback' },
+      { name: 'Docker and Linux', icon: 'docker', where: 'VoteX, fraud detection API' },
+      { name: 'Solidity', icon: 'solidity', where: 'VoteX vote ledger' },
     ],
   },
   {
-    name: 'Working knowledge', dots: 1, sub: 'Applied in projects and coursework, building depth',
+    tag: 'Models', name: 'Machine learning & AI', sub: 'Training, evaluation and integration',
     items: [
+      { name: 'Python', icon: 'python', where: 'Fraud detection, Eryysyn' },
       { name: 'NumPy and pandas', icon: 'pandas', where: 'Fraud detection EDA' },
       { name: 'scikit-learn and XGBoost', icon: 'scikitlearn', where: 'Fraud detection model' },
       { name: 'MLflow', icon: 'mlflow', where: 'Fraud detection experiment tracking' },
-      { name: 'Docker and Linux', icon: 'docker', where: 'VoteX, fraud detection API' },
-      { name: 'Neural networks', icon: null, where: 'Deep Learning Specialization, 2 of 5' },
-      { name: 'Solidity', icon: 'solidity', where: 'VoteX vote ledger' },
+      { name: 'LLM APIs', icon: 'openai', where: 'VoteX · Groq and DeepSeek' },
+      { name: 'Neural networks', icon: null, where: 'Deep learning · 2 of 5 courses' },
     ],
   },
 ];

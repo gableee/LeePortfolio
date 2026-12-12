@@ -1,4 +1,4 @@
-import { levels, tools } from '../data/skills';
+import { skillGroups, tools } from '../data/skills';
 import Logo from '../components/Logo';
 
 export default function Skills() {
@@ -6,18 +6,18 @@ export default function Skills() {
     <section id="skills" className="sec">
       <div className="sec-head">
         <h2>Skills</h2>
-        <p className="intro">Grouped by how much I've used them, with the project where each one was used.</p>
+        <p className="intro">The tools I use across the stack and where I’ve applied them.</p>
       </div>
-      <div className="levels">
-        {levels.map(lv => (
-          <div className="level" key={lv.name}>
-            <div className="lv-head">
-              <span className="dots" aria-hidden="true">{[1, 2, 3].map(d => <i key={d} className={d <= lv.dots ? 'on' : undefined} />)}</span>
-              <h4>{lv.name}</h4>
-              <p>{lv.sub}</p>
+      <div className="skill-groups">
+        {skillGroups.map((group, index) => (
+          <div className="skill-group" key={group.name}>
+            <div className="skill-head">
+              <span className="label"><span aria-hidden="true">0{index + 1} / </span>{group.tag}</span>
+              <h3>{group.name}</h3>
+              <p>{group.sub}</p>
             </div>
             <ul>
-              {lv.items.map(s => (
+              {group.items.map(s => (
                 <li key={s.name}><Logo name={s.icon} /><div><b>{s.name}</b><small>{s.where}</small></div></li>
               ))}
             </ul>

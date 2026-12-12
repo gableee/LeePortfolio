@@ -382,20 +382,18 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 .gh-feed small{display:block;font:400 12.5px var(--mono);color:var(--ink-2);margin-top:2px}
 .gh-empty{color:var(--ink-2);font-size:15px;padding:12px 0}
 
-/* ---------- skills: three levels ---------- */
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.level{background:var(--card);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
-.lv-head{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
-.lv-head h4{font:600 19px var(--display);margin-top:10px}
-.lv-head p{font-size:14.5px;color:var(--ink-2)}
-.dots{display:flex;gap:5px}
-.dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}
-.dots i.on{background:var(--red)}
-.level ul{list-style:none;padding:6px 22px 10px}
-.level li{padding:11px 0;border-bottom:1px solid var(--line)}
-.level li:last-child{border-bottom:0}
-.level li b{display:block;font-weight:600;font-size:16px}
-.level li small{font:400 13px var(--mono);color:var(--ink-2)}
+/* ---------- skills by discipline ---------- */
+.skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill-group{background:var(--card);border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.skill-head{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.skill-head .label{color:var(--red)}
+.skill-head h3{font:600 19px var(--display);margin-top:10px}
+.skill-head p{font-size:14.5px;color:var(--ink-2)}
+.skill-group ul{list-style:none;padding:6px 22px 10px}
+.skill-group li{padding:11px 0;border-bottom:1px solid var(--line)}
+.skill-group li:last-child{border-bottom:0}
+.skill-group li b{display:block;font-weight:600;font-size:16px}
+.skill-group li small{font:400 13px var(--mono);color:var(--ink-2)}
 .tools{margin-top:22px;color:var(--ink-2);font-size:15.5px}
 .tools .label{margin-right:12px}
 
@@ -470,13 +468,13 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 @media (max-width:1020px){
   .proof{grid-template-columns:repeat(3,1fr)}
   .proof li:nth-child(4){padding-left:0;border-left:0}
-  .levels{grid-template-columns:1fr 1fr}
+  .skill-groups{grid-template-columns:1fr 1fr}
 }
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:36px}
   .who{gap:18px} .photo{width:96px}
   .about,.beyond-row,.skills,.tracks,.journey,.detail{grid-template-columns:minmax(0,1fr)}
-  .gh-feed,.levels{grid-template-columns:minmax(0,1fr)}
+  .gh-feed,.skill-groups{grid-template-columns:minmax(0,1fr)}
   .about{gap:32px}
   .others{grid-template-columns:1fr 1fr}
   .upnext-card{position:static}
@@ -501,8 +499,8 @@ details.deep pre{margin-top:12px;font:400 13px/1.6 var(--mono);background:var(--
 /* ---------- logos (masked so they follow the theme colour) ---------- */
 .lg{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;color:var(--ink-2)}
 .lg.none{background:none}
-.level li{display:flex;gap:12px;align-items:flex-start}
-.level li .lg{margin-top:3px;color:var(--ink)}
+.skill-group li{display:flex;gap:12px;align-items:flex-start}
+.skill-group li .lg{margin-top:3px;color:var(--ink)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
 .tools>span:not(.label){display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
 
@@ -648,7 +646,7 @@ footer.site.home .links{justify-content:flex-start;margin-top:26px}
 
 /* ---------- logos light up in their brand colour ---------- */
 .lg{transition:color .2s,transform .2s}
-.level li:hover .lg,.tools>span:hover .lg,.pipeline li:hover .lg{color:var(--brand,var(--ink));transform:scale(1.15)}
+.skill-group li:hover .lg,.tools>span:hover .lg,.pipeline li:hover .lg{color:var(--brand,var(--ink));transform:scale(1.15)}
 .tools>span{cursor:default}
 
 /* the "Right now" dot breathes: this panel is live */
