@@ -11,16 +11,21 @@ const TTL = 2 * 60 * 1000;
 const POLL = 3 * 60 * 1000;
 const FOREVER = 7 * 24 * 60 * 60 * 1000; // a commit's message never changes
 
-export async function cached(key, url, ttl = TTL, as = 'json') {
+async function cachedEntry(key, url, ttl = TTL, as = 'json') {
   try {
     const hit = JSON.parse(sessionStorage.getItem(key));
-    if (hit && Date.now() - hit.t < ttl) return hit.v;
+    if (hit && Date.now() - hit.t < ttl) return { ...hit, cached: true };
   } catch { /* storage blocked or empty */ }
   const r = await fetch(url, as === 'json' ? { headers: { Accept: 'application/json' } } : undefined);
   if (!r.ok) throw new Error(String(r.status));
   const v = as === 'json' ? await r.json() : await r.text();
-  try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { /* full or blocked */ }
-  return v;
+  const entry = { t: Date.now(), v };
+  try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch { /* full or blocked */ }
+  return entry;
+}
+
+export async function cached(...args) {
+  return (await cachedEntry(...args)).v;
 }
 
 export function ago(d) {
@@ -32,7 +37,7 @@ export function ago(d) {
 
 const day = s => new Date(s + 'T00:00:00');
 
-function shapeCalendar(data) {
+export function shapeCalendar(data) {
   const days = data.contributions || [];
   if (!days.length) throw new Error('empty');
   const cells = Array(day(days[0].date).getDay()).fill(null).concat(days); // weeks start on Sunday, like GitHub
@@ -62,37 +67,68 @@ function shapeCalendar(data) {
     else break;
   }
   const busiest = { count: best.count, date: best.date, label: day(best.date).toLocaleString('en', { month: 'short', day: 'numeric' }) };
-  return { cells, weeks, months, total, active, longest, current, busiest };
+  return { cells, weeks, months, total, active, longest, current, busiest, dayCount: days.length };
 }
 
-async function loadCommits(user) {
-  const events = await cached('gh-ev:' + user, `https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=50`);
+// Resolve merge titles in one request per repository. Cache only the fields the feed uses.
+export function recentPushes(events) {
+  const seen = new Set();
   const items = [];
-  for (const e of events) {
-    if (e.type !== 'PushEvent') continue;
-    const repo = e.repo.name;
-    const commits = e.payload.commits || [];
-    if (commits.length) {
-      commits.slice().reverse().forEach(c => items.push({ msg: c.message.split('\n')[0], repo, sha: c.sha, when: e.created_at }));
-    } else {
-      // newer payloads only carry the head SHA; the message is looked up below
-      const branch = (e.payload.ref || '').replace('refs/heads/', '');
-      items.push({ msg: null, fallback: `Pushed to ${branch || 'a branch'}`, repo, sha: e.payload.head, when: e.created_at });
+  const pushes = events.filter(e => e.type === 'PushEvent')
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  for (const { repo: { name: repo }, payload, created_at: when } of pushes) {
+    const commits = payload.commits?.length ? [...payload.commits].reverse() : [{ sha: payload.head }];
+    for (const { sha, message } of commits) {
+      if (!sha || seen.has(repo + sha)) continue;
+      seen.add(repo + sha);
+      items.push({ repo, sha, when, msg: message?.split('\n')[0], branch: payload.ref?.replace('refs/heads/', '') });
+      if (items.length === 6) return items;
     }
-    if (items.length >= 6) break;
   }
-  const top = await Promise.all(items.slice(0, 6).map(async c => {
-    if (c.msg) return c;
+  return items;
+}
+
+async function mergedChanges(repo, head) {
+  const key = 'gh-pr:' + repo;
+  try {
+    const hit = JSON.parse(sessionStorage.getItem(key));
+    if (hit?.head === head) return hit.rows;
+  } catch { /* storage blocked */ }
+  const response = await fetch(`https://api.github.com/repos/${repo}/pulls?state=closed&sort=updated&direction=desc&per_page=30`);
+  if (!response.ok) throw new Error(String(response.status));
+  const pulls = await response.json();
+  const rows = pulls.filter(p => p.merged_at && p.merge_commit_sha)
+    .map(p => ({ sha: p.merge_commit_sha, number: p.number, title: p.title }));
+  try { sessionStorage.setItem(key, JSON.stringify({ head, rows })); } catch { /* storage blocked */ }
+  return rows;
+}
+
+export async function loadCommits(user) {
+  const events = await cached('gh-ev:' + user, `https://api.github.com/users/${encodeURIComponent(user)}/events/public?per_page=50`);
+  const items = recentPushes(events);
+  const pulls = new Map();
+  for (const { repo, sha } of items) {
+    if (!pulls.has(repo)) pulls.set(repo, mergedChanges(repo, sha).catch(() => []));
+  }
+  return Promise.all(items.map(async item => {
+    const { repo, sha, branch } = item;
+    const url = `https://github.com/${repo}/commit/${sha}`;
+    const pr = (await pulls.get(repo)).find(p => p.sha === sha);
+    if (pr) {
+      const title = pr.title.replace(/^(feat|fix|docs|chore)(: |\/)/i, '');
+      return { ...item, url, msg: title.replace(/^./, c => c.toUpperCase()), number: pr.number,
+        pullUrl: `https://github.com/${repo}/pull/${pr.number}` };
+    }
+    if (item.msg) return { ...item, url };
     try {
-      const d = await cached('gh-c:' + c.sha, `https://api.github.com/repos/${c.repo}/commits/${c.sha}`, FOREVER);
-      return { ...c, msg: d.commit.message.split('\n')[0] };
+      const d = await cached('gh-c:' + sha, `https://api.github.com/repos/${repo}/commits/${sha}`, FOREVER);
+      const [subject, ...body] = d.commit.message.split('\n');
+      const msg = /^Merge pull request #/.test(subject) ? body.find(line => line.trim()) || subject : subject;
+      return { ...item, url, msg };
     } catch {
-      return { ...c, msg: c.fallback };
+      return { ...item, url, msg: branch ? 'Pushed to ' + branch : 'View commit' };
     }
   }));
-  return top
-    .map(c => ({ ...c, url: `https://github.com/${c.repo}/commit/${c.sha}` }))
-    .sort((a, b) => new Date(b.when) - new Date(a.when));
 }
 
 // calendar / commits: undefined while loading, 'error' on failure, otherwise data.
@@ -105,9 +141,17 @@ export default function useGitHub(user) {
     let live = true;
     const keep = set => () => live && set(prev => (prev && prev !== 'error' ? prev : 'error'));
     const load = () => {
-      cached('gh-cal:' + user, `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`)
-        .then(shapeCalendar)
-        .then(v => { if (live) { setCalendar(v); setUpdated(Date.now()); } }, keep(setCalendar));
+      cachedEntry('gh-cal:' + user, `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`)
+        .then(entry => ({ data: shapeCalendar(entry.v), at: entry.t, cached: entry.cached }))
+        .then(({ data, at, cached }) => {
+          if (!live) return;
+          setCalendar(data);
+          setUpdated({ at, cached });
+        }, () => {
+          if (!live) return;
+          keep(setCalendar)();
+          setUpdated(prev => prev && { ...prev, cached: true });
+        });
       loadCommits(user)
         .then(v => live && setCommits(v), keep(setCommits));
     };
