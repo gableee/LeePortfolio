@@ -21,14 +21,14 @@ function VoteX() {
             <ProjectTour tour={voteXTour} />
             <Link className="pen" to="/votex">Read case study</Link>
           </div>
-          <p className="project-access">Sign-in requires a school-issued account. <a href={votex.url}>Visit VoteX ↗</a></p>
+          <p className="project-access">Sign-in requires a school-issued account. <a href={votex.url} target="_blank" rel="noopener noreferrer">Visit VoteX ↗</a></p>
         </div>
         <button type="button" className="frame zoom" onClick={() => open(votex.dashboard)}
           aria-label="Enlarge the VoteX election dashboard">
           <img src={votex.dashboard.img} alt={votex.dashboard.title} width="1280" height="720" loading="lazy" />
         </button>
       </div>
-      <div className="vx-architecture">
+      <div className="vx-architecture" id="votex-architecture" tabIndex={-1}>
         <h4>How VoteX works</h4>
         <p className="label">React → Node.js REST API → PostgreSQL</p>
       </div>
@@ -129,10 +129,10 @@ function Fraud() {
       <div className="vx-head">
         <div>
           <h3>Credit card fraud detection</h3>
-          <p className="label">{fraud.label} · <a href={fraud.repo}>GitHub</a></p>
+          <p className="label">{fraud.label} · <a href={fraud.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>
           <p className="line">{fraud.line}</p>
         </div>
-        <a className="pen" href={fraud.repo}>View the code</a>
+        <a className="pen" href={fraud.repo} target="_blank" rel="noopener noreferrer">View the code</a>
       </div>
       <div className="fx">
         <div className="card fx-card">
@@ -172,10 +172,10 @@ function Eryysyn({ roadmap }) {
       <div className="vx-head">
         <div>
           <h3>Eryysyn <span className="badge">in progress</span></h3>
-          <p className="label">{eryysyn.label} · <a href={eryysyn.repo}>GitHub</a></p>
+          <p className="label">{eryysyn.label} · <a href={eryysyn.repo} target="_blank" rel="noopener noreferrer">GitHub</a></p>
           <p className="line">{eryysyn.line}</p>
         </div>
-        <a className="pen" href={eryysyn.repo}>Follow the build</a>
+        <a className="pen" href={eryysyn.repo} target="_blank" rel="noopener noreferrer">Follow the build</a>
       </div>
       <ol className="phases">
         {roadmap.phases.map(p => (
@@ -187,7 +187,7 @@ function Eryysyn({ roadmap }) {
         ))}
       </ol>
       {roadmap.note && <p className="phase-note"><b>Latest:</b> {roadmap.note}</p>}
-      <p className="phase-src">Progress is read live from the project's <a href={eryysyn.roadmap}>roadmap notes</a>{roadmap.live ? '' : ' (showing the last saved copy)'}.</p>
+      <p className="phase-src">Progress is read live from the project's <a href={eryysyn.roadmap} target="_blank" rel="noopener noreferrer">roadmap notes</a>{roadmap.live ? '' : ' (showing the last saved copy)'}.</p>
     </article>
   );
 }
@@ -210,7 +210,7 @@ function More() {
         <ul>
           {smaller.map(s => (
             <li key={s.name}>
-              <a href={s.url}><b>{s.name}</b></a>
+              <a href={s.url} target="_blank" rel="noopener noreferrer"><b>{s.name}</b></a>
               <span>{s.todo ? <Todo fallback={s.meta}>{s.text} · {s.meta}</Todo> : `${s.text} · ${s.meta}`}</span>
             </li>
           ))}

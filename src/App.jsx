@@ -11,16 +11,13 @@ const Liwanag = lazy(() => import('./pages/Liwanag'));
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return; }
-    const id = decodeURIComponent(hash.slice(1));
-    let tries = 0, raf;
-    const go = () => {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView();
-      else if (tries++ < 60) raf = requestAnimationFrame(go); // lazy page still loading
-    };
-    go();
-    return () => cancelAnimationFrame(raf);
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+      target.focus({ preventScroll: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }, [pathname, hash]);
   return null;
 }
@@ -28,9 +25,10 @@ function ScrollManager() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollManager />
       <LightboxProvider>
         <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+          {/* Wait for the lazy story to mount before resolving a chapter link. */}
+          <ScrollManager />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/votex" element={<VoteX />} />

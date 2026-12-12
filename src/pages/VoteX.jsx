@@ -16,13 +16,13 @@ const FACTS = [
   ['What', 'Undergraduate thesis'],
   ['My role', 'Project lead and sole developer, team of 3'],
   ['When', 'Jan – Sept 2026'],
-  ['Status', <a key="live" href="https://vote-x.app">Live at vote-x.app</a>],
+  ['Access', <a key="live" href="https://vote-x.app" target="_blank" rel="noopener noreferrer">School accounts only ↗</a>],
 ];
 
 const VOTER_STEPS = [
-  { video: 'VX_Login', tag: 'step 1', title: 'Sign in securely', caption: 'Failed sign-ins are counted, and the account locks after repeated attempts.' },
-  { video: 'VX_BrowseCandidates', tag: 'step 2', title: 'Compare candidates', caption: 'Voters pick two candidates per position and compare their platforms side by side.' },
-  { video: 'VX_FileCandidacy', tag: 'step 3', title: 'File a candidacy', caption: 'Candidates file for a position through a guided checklist instead of paper forms.' },
+  { video: 'VX_Login', tag: 'access', title: 'Sign in securely', caption: 'Failed sign-ins are counted, and the account locks after repeated attempts.' },
+  { video: 'VX_BrowseCandidates', tag: 'voter', title: 'Compare candidates', caption: 'Voters pick two candidates per position and compare their platforms side by side.' },
+  { video: 'VX_FileCandidacy', tag: 'candidate', title: 'File a candidacy', caption: 'Candidates file for a position through a guided checklist instead of paper forms.' },
 ];
 
 const ORGANISER_STEPS = [
@@ -108,15 +108,15 @@ function HashDemo() {
   const ok = now && now === anchored;
   return (
     <div className="hashdemo">
-      <span className="label">Simplified illustration: the real commitment also includes a salt and the election key</span>
+      <span className="label">Try it locally · SHA-256 example</span>
       <label>Ballot as recorded (change any character)
         <input value={ballot} onChange={e => setBallot(e.target.value)} spellCheck={false} autoComplete="off" />
       </label>
-      <div className="hashrow"><span className="muted">Fingerprint on chain</span><code>{anchored}</code></div>
+      <div className="hashrow"><span className="muted">Original fingerprint</span><code>{anchored}</code></div>
       <div className="hashrow"><span className="muted">Fingerprint now</span><code>{now}</code></div>
       <div className={`verdict ${ok ? 'ok' : 'bad'}`} aria-live="polite">
         {ok
-          ? <>Matches<span>This ballot hasn't changed since it was cast.</span></>
+          ? <>Matches<span>The text matches the original example.</span></>
           : <>Doesn't match<span>Even a one-letter change gives a completely different fingerprint.</span></>}
       </div>
     </div>
@@ -137,10 +137,9 @@ function Results() {
     <div className="cols">
       <div className="text">
         <p className="lede">110 people evaluated VoteX: 100 students and 10 IT professionals. The overall mean was 4.06 out of 5, which the thesis rating scale interprets as "Very Acceptable".</p>
-        <div className="stats">
+        <div className="stats two">
           <div><b>110</b><span>people evaluated it</span></div>
           <div><b>4.06</b><span>overall mean, out of 5</span></div>
-          <div><b>Very Acceptable</b><span>rating on the thesis scale</span></div>
         </div>
         <p>All five quality factors were rated Very Acceptable. The highest was freedom from risk (4.20), and the lowest was satisfaction (3.92).</p>
       </div>
@@ -163,32 +162,32 @@ export default function VoteX() {
   return (
     <StoryPage
       title="VoteX"
-      lede="An election platform I designed, built and shipped. Every vote can be checked, and every voter comment gets read."
+      lede="I designed, built and deployed a student election platform for Bataan Christian College. In our thesis evaluation, 110 people rated VoteX 4.06 out of 5."
       heroVideo="VX_Hero"
       facts={FACTS}
-      readTime="About 6 minutes · 8 short chapters"
+      readTime="About 6 minutes"
       links={LINKS}
       footer={{ title: 'Want to talk about VoteX?', text: "I'm happy to walk through any part of it." }}
     >
       <Chapter id="problem" n={1} of={of} title="The problem">
         <div className="cols">
           <div className="text">
-            <p className="lede">Student elections at Bataan Christian College still run on paper ballots that are counted by hand.</p>
+            <p className="lede">Student elections at Bataan Christian College relied on paper ballots that are counted by hand.</p>
             <p>That leaves two gaps. Voters can't see how the count was done, and organisers learn nothing about what voters think of each candidate beyond the final tally.</p>
           </div>
           <div className="aims">
-            <div className="card"><h4>Goal 1: elections people can trust</h4><p>Recorded ballots are anchored on a public ledger, so ballot receipts can be checked against it and any later change shows up.</p></div>
-            <div className="card"><h4>Goal 2: feedback organisers can use</h4><p>Every voter comment, summarised so organisers can act on it.</p></div>
+            <div className="card"><h4>Check a ballot receipt</h4><p>Let voters check whether their ballot was recorded on the ledger without revealing their choices.</p></div>
+            <div className="card"><h4>Understand voter feedback</h4><p>Help organisers find recurring themes in English, Tagalog and Taglish comments.</p></div>
           </div>
         </div>
       </Chapter>
 
-      <Chapter id="architecture" n={2} of={of} title="How I built it">
+      <Chapter id="architecture" n={2} of={of} title="System architecture">
         <div className="cols">
           <div className="text">
-            <p className="lede">VoteX is a complete piece of software, not a class demo. It covers every layer, from the database schema to the deployed app, tested end to end with many voter, candidate and admin accounts.</p>
-            <p>I led a team of three and was its only developer. I designed and built the whole system and set the plan, while my two teammates ran user testing and wrote the thesis documentation.</p>
-            <p>Four layers, each with one job, so a slow model or a busy blockchain never stops someone from voting. <Link to="/#projects">Explore the interactive diagram</Link>.</p>
+            <p className="lede">I kept two slow tasks out of ballot submission. Voters can finish before the blockchain confirms their receipt or the model analyses feedback.</p>
+            <p>When a voter submits a ballot in React, the Node.js API checks their permissions and records the ballot in PostgreSQL. A background worker publishes its fingerprint to the ledger. The receipt stays pending until confirmation.</p>
+            <p>I led the three-person team and built the system from database migrations to deployment. My teammates handled user testing and thesis documentation. <Link to="/#votex-architecture">Explore the interactive diagram</Link>.</p>
           </div>
           <div className="card eng">
             <h4>Engineering highlights</h4>
@@ -218,10 +217,10 @@ export default function VoteX() {
         </ul></Deep>
       </Chapter>
 
-      <Chapter id="journey" n={3} of={of} title="A voter's path">
+      <Chapter id="journey" n={3} of={of} title="Student workflows">
         <div className="cols">
           <div className="text">
-            <p className="lede">Three screens cover most of what a student or candidate does. Pick one to watch it.</p>
+            <p className="lede">School administrators create accounts. Once signed in, voters can compare platforms side by side. Students running for office have a separate candidacy checklist.</p>
             <Deep topic="access control"><ul>
               <li><b>Three roles</b> (admin, voter, candidate), each with its own permissions, enforced in the API rather than only in the interface.</li>
               <li><b>Lockout</b> after repeated failed sign-ins, with remaining attempts shown to the user.</li>
@@ -230,39 +229,39 @@ export default function VoteX() {
               <li><b>Hardening:</b> the server refuses to start in production with a placeholder or short signing secret.</li>
             </ul></Deep>
           </div>
-          <Stepper label="Voter journey" steps={VOTER_STEPS} />
+          <Stepper label="Student workflows" steps={VOTER_STEPS} />
         </div>
       </Chapter>
 
-      <Chapter id="ledger" n={4} of={of} title="Proving the count">
+      <Chapter id="ledger" n={4} of={of} title="Ballot receipts">
         <div className="cols">
           <div className="text">
-            <p className="lede">Every ballot gets a fingerprint, called a hash, that is published on the Ethereum Sepolia testnet. If anyone changes a vote later, its fingerprint stops matching.</p>
+            <p className="lede">A receipt lets a voter check whether a ballot fingerprint was confirmed. It can’t verify the voter’s selections or prove the final tally.</p>
             <figure>
               <div className="frame"><AutoVideo name="VX_BchainExplo" label="VoteX public ledger explorer" /></div>
-              <figcaption className="cap">The public ledger: anyone can look up a receipt and see it was confirmed on chain. Receipts never show the vote itself.</figcaption>
+              <figcaption className="cap">VoteX uses the Ethereum Sepolia testnet. The homepage walkthrough demonstrates receipt verification on a local Hardhat network.</figcaption>
             </figure>
           </div>
           <div className="text">
             <HashDemo />
             <Deep topic="hashing and anchoring"><ul>
-              <li><b>Only fingerprints go on chain</b>, never the vote itself, so the ledger proves nothing changed without revealing anyone's choice.</li>
+              <li><b>Only fingerprints go on chain.</b> Recomputing a fingerprint from the stored ballot and comparing it with the original can reveal a later change.</li>
               <li><b>Contract:</b> VoteChainV2.sol, deployed to the Ethereum Sepolia testnet (chain ID 11155111), not mainnet.</li>
               <li><b>Commitments:</b> keccak256 over the ballot with a salt, the election key and domain separation, so a commitment can't be guessed from the vote or reused in another election.</li>
               <li>The demo above is a simplified illustration. It hashes plain text with SHA-256 in your browser, while the real commitment also includes the salt and election key.</li>
               <li><b>Anchoring:</b> a background worker checks for new ballots every 30 seconds. Each ballot is anchored in its own transaction, so voting never waits on the blockchain.</li>
-              <li><b>Receipts:</b> each one has a receipt number, a verification code, the election, and the transaction hash, block and confirmation time. It never shows who the voter chose, so nobody can be pressured into proving their vote.</li>
+              <li><b>Receipts:</b> each one has a receipt number, a verification code, the election, and the transaction hash, block and confirmation time. It never shows who the voter chose.</li>
             </ul></Deep>
           </div>
         </div>
       </Chapter>
 
-      <Chapter id="sentiment" n={5} of={of} title="Reading every comment">
-        <p className="lede" style={{ marginTop: 18, maxWidth: '62ch' }}>In a real election there are too many comments for an organiser to read one by one. An AI model reads each one and reports how voters feel and what they care about.</p>
+      <Chapter id="sentiment" n={5} of={of} title="Feedback analysis">
+        <p className="lede" style={{ marginTop: 18, maxWidth: '62ch' }}>A voter can praise one candidate and criticise another in the same comment. I built a pipeline that scores each named candidate separately and sends ambiguous results to an admin for review.</p>
         <SentimentDemo />
         <div className="cols">
           <div className="text">
-            <p>The result is a dashboard organisers can scan in a minute: which values voters mention most, how each candidate is perceived, and how that changes over time.</p>
+            <p>Organisers can see which values voters mention most and how perceptions of each candidate change over time.</p>
             <Deep topic="model, output, checking">
               <ul>
                 <li><b>Model:</b> GPT-OSS 20B, an open-weight model hosted on Groq. Comments are processed in batches with retries as a background job inside the Node.js API, so voting never waits on it.</li>
@@ -294,10 +293,10 @@ very_negative ≤ -0.6 < negative ≤ -0.15 < neutral < 0.15 ≤ positive < 0.6 
         </figure>
       </Chapter>
 
-      <Chapter id="organisers" n={6} of={of} title="The organiser's view">
+      <Chapter id="organisers" n={6} of={of} title="Results and forecasts">
         <div className="cols">
           <div className="text">
-            <p className="lede">While the polls are open, organisers see live rankings, how support shifts between survey rounds, and a forecast of who is leading.</p>
+            <p className="lede">Organisers can follow live rankings and compare pre-election surveys. The forecast uses mock ballots and ratings. It’s advisory, and I haven’t validated it against final results.</p>
             <Deep topic="forecasting"><ul>
               <li><b>Inputs:</b> VoterPulse survey rounds, which are mock ballots taken before the election, not real votes.</li>
               <li><b>Composite score (0–100):</b> 55% vote share in the latest round, 25% momentum across rounds (later rounds weigh more), and 20% approval breadth from 1–5 ratings. Ratings only count once enough people have rated a candidate.</li>
@@ -309,17 +308,17 @@ very_negative ≤ -0.6 < negative ≤ -0.15 < neutral < 0.15 ≤ positive < 0.6 
         </div>
       </Chapter>
 
-      <Chapter id="results" n={7} of={of} title="How it went">
+      <Chapter id="results" n={7} of={of} title="Thesis evaluation">
         <Results />
       </Chapter>
 
       <Chapter id="next-steps" n={8} of={of} title="What I'd improve">
         <div className="cols">
-          <p className="lede">If I kept going, this is where I'd start.</p>
+          <p className="lede">My first priority would be to measure how long voters wait to submit a ballot and how much longer it takes their receipt to be confirmed.</p>
           <ul className="todo-list">
             <li>Build a larger hand-labelled test set with sarcasm, typos and slang, and score the five tiers, not just positive, neutral or negative.</li>
             <li>Compare GPT-OSS 20B with a small, purpose-trained classifier on cost, speed and accuracy.</li>
-            <li>Load-test voting at peak turnout.</li>
+            <li>Simulate peak turnout and track submission and confirmation times separately.</li>
             <li>Revoke sessions on logout and when an account is disabled, instead of waiting for the 2-hour expiry.</li>
             <li>Check the forecast against real election results, then tune its weights.</li>
           </ul>

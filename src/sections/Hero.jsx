@@ -18,8 +18,8 @@ export default function Hero({ roadmap }) {
           </div>
           <div className="hero-links">
             <a href={`mailto:${profile.email}`}>Email me</a>
-            <a href={profile.githubUrl}>GitHub</a>
-            <a href={profile.linkedin}>LinkedIn</a>
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={profile.cv} target="_blank" rel="noopener noreferrer">Full CV</a>
           </div>
         </div>

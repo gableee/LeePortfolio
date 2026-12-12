@@ -20,8 +20,8 @@ const FACTS = [
 
 const DRILL = [
   { video: 'barangay-selection', tag: 'step 1', title: 'Choose a barangay', caption: 'Pick a barangay on the city map to see its streets.' },
-  { video: 'street-selection', tag: 'step 2', title: 'Choose a street', caption: 'Streets are coloured by how well lit they are. Select one for its details.' },
-  { video: 'street-illumination', tag: 'step 3', title: 'Inspect each light', caption: 'Each light pole shows its reading, so crews know exactly which one to fix.' },
+  { video: 'street-illumination', tag: 'step 2', title: 'Explore the map', caption: 'Switch to satellite view to see how the lighting markers line up with the road.' },
+  { video: 'street-selection', tag: 'step 3', title: 'Inspect a pole', caption: 'Select a street to compare light readings at individual poles.' },
 ];
 
 // Where a reading travels, from the pole to the screen. The last stop is the part I built.
@@ -64,10 +64,10 @@ export default function Liwanag() {
   return (
     <StoryPage
       title="LIWANAG"
-      lede="A dashboard that shows Balanga City which streets are too dark, down to a single light pole."
+      lede="I built the React dashboard for a street lighting prototype. It lets Balanga City crews trace a dark stretch of road to individual light poles."
       heroVideo="street-illumination"
       facts={FACTS}
-      readTime="About 3 minutes · 5 short chapters"
+      readTime="About 3 minutes"
       links={LINKS}
       footer={{ title: 'Want to talk about LIWANAG?', text: "I'm happy to walk through how we built it." }}
     >
@@ -82,16 +82,16 @@ export default function Liwanag() {
           </div>
           <div className="text">
             <p>LIWANAG stands for Lighting Intelligence with Automated Navigation for Analytics and Governance, and "liwanag" means light in Filipino.</p>
-            <p>Our answer: put real light sensors on the streets, and give city officials one screen that shows exactly where the dark spots are.</p>
+            <p>We paired a portable light sensor with a map so crews could decide which streets to inspect first.</p>
           </div>
         </div>
       </Chapter>
 
-      <Chapter id="my-part" n={2} of={of} title="My part: from idea to interface">
+      <Chapter id="my-part" n={2} of={of} title="My React frontend">
         <div className="cols">
           <div className="text">
-            <p className="lede">We were a team of three. I helped shape the idea, then built everything an official actually sees and clicks.</p>
-            <p>During brainstorming I worked out how the product should work for the people using it: start from the whole city, narrow down to one street, then to one light pole. That flow became the design of the interface.</p>
+            <p className="lede">I designed the map around one question. Where should a maintenance crew go next?</p>
+            <p>My teammates built the API. I used the GPS coordinates in each reading to place it on the map and colour it by light level. I also surfaced device status so crews could check the sensor before assuming a street was dark.</p>
           </div>
           <div className="card eng">
             <h4>What I built in React</h4>
@@ -108,15 +108,15 @@ export default function Liwanag() {
       <Chapter id="zoom" n={3} of={of} title="From city to street">
         <div className="cols">
           <div className="text">
-            <p className="lede">An official starts with the whole city and narrows down to one street in three clicks.</p>
+            <p className="lede">Start with a barangay, follow the street on the map and inspect individual readings.</p>
             <p>Streets and poles are coloured by light level, so the dark spots stand out before anyone reads a number.</p>
           </div>
           <Stepper label="Drill-down" steps={DRILL} />
         </div>
       </Chapter>
 
-      <Chapter id="numbers" n={4} of={of} title="A real sensor, a city-sized demo">
-        <p className="lede" style={{ marginTop: 18, maxWidth: '62ch' }}>We built a working ESP32 sensor unit and field-tested it on a short stretch of street: it picked up the streetlights, and its readings made it all the way to the dashboard. To show what LIWANAG could do across the whole city, the dashboard runs on demo data for the hackathon.</p>
+      <Chapter id="numbers" n={4} of={of} title="Field test and demo">
+        <p className="lede" style={{ marginTop: 18, maxWidth: '62ch' }}>We carried our ESP32 prototype along a short stretch of one street and confirmed that its readings reached the dashboard. For the hackathon, we used simulated data to demonstrate citywide coverage.</p>
         <SensorUnit />
         <ol className="flow wide" aria-label="How a light reading reaches the dashboard">
           {FLOW.map(f => (
@@ -127,20 +127,20 @@ export default function Liwanag() {
             </li>
           ))}
         </ol>
-        <p className="lede" style={{ marginTop: 40, maxWidth: '62ch' }}>Light on the ground is measured in lux. In our demo dataset, streets averaged 5.43 lux, about a quarter of the 20 lux standard the dashboard checks against.</p>
-        <div className="lux wide" role="img" aria-label="Lux scale from 0 to 30. Demo dataset average 5.43 lux; standard 20 lux.">
+        <p className="lede" style={{ marginTop: 40, maxWidth: '62ch' }}>The dashboard compares light readings with a 20 lux threshold. In the simulated survey, the average was 5.43 lux.</p>
+        <div className="lux wide" role="img" aria-label="Lux scale from 0 to 30. Demo dataset average 5.43 lux; demo threshold 20 lux.">
           <div className="lux-track">
             <div className="lux-mark" style={{ left: '18.1%' }}><b>5.43 lux</b> average</div>
-            <div className="lux-mark" style={{ left: '66.7%' }}><b>20 lux</b> standard</div>
+            <div className="lux-mark" style={{ left: '66.7%' }}><b>20 lux</b> threshold</div>
           </div>
           <div className="lux-ticks"><span>0</span><span>10</span><span>20</span><span>30 lux</span></div>
         </div>
         <div className="cols">
           <div className="text">
-            <p className="label">Demo dataset, not a real survey</p>
+            <p className="label">Simulated citywide survey</p>
             <div className="stats stack">
-              <div><b>36.1%</b><span>of streets meet the standard</span></div>
-              <div><b>65.77 km</b><span>of road in the demo city map</span></div>
+              <div><b>36.1%</b><span>of streets meet the demo threshold</span></div>
+              <div><b>65.77 km</b><span>surveyed out of 331.91 km of roads</span></div>
             </div>
             <Deep topic="data"><ul>
               <li><b>Source:</b> a battery-powered ESP32 sensor unit with a light sensor and GPS, so each reading has a location.</li>
@@ -159,10 +159,14 @@ export default function Liwanag() {
 
       <Chapter id="luxor" n={5} of={of} title="Ask Luxor">
         <div className="cols">
-          <p className="lede">Not everyone wants to read charts. Luxor is an assistant that answers questions like "How is street lighting in Tortugas?" in plain language.</p>
+          <div className="text">
+            <p className="lede">Luxor lets staff ask about lighting across Balanga City in plain language.</p>
+            <p>The clip illustrates the conversation. Its sample answer gives 12.4 lux, while the dashboard shows 5.43 lux. The two figures can’t be compared without knowing which readings each includes.</p>
+            <p>Before crews used this for planning, I’d have Luxor query the same readings as the dashboard and cite the area and time range in every answer.</p>
+          </div>
           <figure><div className="frame"><AutoVideo name="luxor" label="Asking Luxor about street lighting" /></div></figure>
         </div>
-        <NextStory to="/votex" title="VoteX" text="Elections where an AI model reads every comment and every vote can be checked." frame="VX_Hero" />
+        <NextStory to="/votex" title="VoteX" text="A student election platform with ballot receipts and multilingual feedback analysis." frame="VX_Hero" />
       </Chapter>
     </StoryPage>
   );

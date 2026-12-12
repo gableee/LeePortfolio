@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Children, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 import AutoVideo from './AutoVideo';
@@ -8,6 +8,7 @@ import Nav from './Nav';
 // Frame for a project story page: nav with reading progress, hero, facts, footer.
 export function StoryPage({ title, lede, heroVideo, facts, readTime, links, footer, children }) {
   useEffect(() => { document.title = `${title} · ${profile.name}`; }, [title]);
+  const chapters = Children.toArray(children).filter(child => child.type === Chapter);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -25,9 +26,22 @@ export function StoryPage({ title, lede, heroVideo, facts, readTime, links, foot
           <dl className="facts">
             {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
-          <div className="toolbar">
-            <span className="label">{readTime}</span>
-          </div>
+          <nav className="chapters" id="chapters" aria-label={`${title} chapters`} tabIndex={-1}>
+            <div className="toolbar">
+              <h2>In this case study</h2>
+              <span className="label">{readTime} · {chapters.length} chapters</span>
+            </div>
+            <ol>
+              {chapters.map(({ props }) => (
+                <li key={props.id}>
+                  <a href={`#${props.id}`}>
+                    <span aria-hidden="true">{String(props.n).padStart(2, '0')}</span>
+                    {props.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </header>
         {children}
       </main>
@@ -38,8 +52,12 @@ export function StoryPage({ title, lede, heroVideo, facts, readTime, links, foot
 
 export function Chapter({ id, n, of, title, children }) {
   return (
-    <section className="chapter" id={id}>
-      <div className="ch-head"><span className="label">Chapter {n} of {of}</span><h2>{title}</h2></div>
+    <section className="chapter" id={id} aria-labelledby={`${id}-heading`} tabIndex={-1}>
+      <div className="ch-head">
+        <span className="label">Chapter {n} of {of}</span>
+        <h2 id={`${id}-heading`}>{title}</h2>
+        <a href="#chapters">↑ Chapters</a>
+      </div>
       {children}
     </section>
   );

@@ -3,7 +3,7 @@ import { profile } from '../data/profile';
 import { ago } from '../lib/useGitHub';
 
 const Failed = ({ what }) => (
-  <p className="gh-empty">Couldn't load {what} right now. <a href={profile.githubUrl}>See it on GitHub</a>.</p>
+  <p className="gh-empty">Couldn't load {what} right now. <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">See it on GitHub</a>.</p>
 );
 
 // "Live · checked 2 minutes ago", re-rendered every 30 seconds so the time stays right
@@ -33,7 +33,7 @@ function Calendar({ data, updated }) {
   );
   return (
     <div className="card gh-cal">
-      <div className="gh-top"><span className="mono">&gt;_ github.com/{profile.github}</span><Checked at={updated} /><a className="pen" href={profile.githubUrl}>View profile</a></div>
+      <div className="gh-top"><span className="mono">&gt;_ github.com/{profile.github}</span><Checked at={updated} /><a className="pen" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">View profile</a></div>
       {data && data !== 'error' && (
         <dl className="gh-stats">
           <div><dt>Contributions</dt><dd>{data.total.toLocaleString()}</dd><span>in the last year</span></div>
@@ -57,7 +57,7 @@ function Feed({ commits }) {
   else if (commits === 'error') body = <li className="gh-empty"><Failed what="recent commits" /></li>;
   else if (!commits.length) body = <li className="gh-empty">No public commits in the last 90 days. Most of my recent work is in private repositories.</li>;
   else body = commits.map(c => (
-    <li key={c.sha + c.when}><a href={c.url}>{c.msg}</a><small>{c.repo.split('/')[1]} · {ago(c.when)}</small></li>
+    <li key={c.sha + c.when}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.msg}</a><small>{c.repo.split('/')[1]} · {ago(c.when)}</small></li>
   ));
   return (
     <div className="card gh-feedcard">

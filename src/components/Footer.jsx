@@ -6,8 +6,8 @@ function Links({ home }) {
   return (
     <div className="links">
       <a className="pen solid" href={`mailto:${profile.email}`}>{profile.email}</a>
-      <a className="pen" href={profile.linkedin}>LinkedIn</a>
-      <a className="pen" href={profile.githubUrl}>GitHub</a>
+      <a className="pen" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a className="pen" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
       {home
         ? <>
             <a className="pen" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
