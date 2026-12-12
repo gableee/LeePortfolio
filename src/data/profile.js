@@ -8,7 +8,7 @@ export const profile = {
   resume: '/Lee_Gabriel_Isidro_Resume.pdf',
   cv: '/Lee_Gabriel_Isidro_CV.pdf',
   photo: '/me.jpg',
-  lede: 'I built VoteX, an election platform, from the React interface to the Node.js API and PostgreSQL database.',
+  lede: 'I build full-stack applications and explore how machine learning and AI can make them smarter and more useful.',
 };
 
 // The strip under the hero: one glance, five reasons to keep reading.
