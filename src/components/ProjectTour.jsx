@@ -1,18 +1,10 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { reducedMotion } from '../lib/shared';
-import './VoteXTour.css';
+import './ProjectTour.css';
 
-const chapters = [
-  ['01-platform', 'Discover VoteX', 'Follow the voter path from the homepage to the school sign-in screen.'],
-  ['02-candidates', 'Compare candidates', 'Browse both offices, then compare the presidential candidates’ proposals for library hours and budget transparency.'],
-  ['03-cast-ballot', 'Cast a ballot', 'Choose a president and vice president, review both selections and submit a simulated ballot.'],
-  ['04-receipt-verification', 'Verify a receipt', 'Follow one sample receipt from pending to confirmed on a local Hardhat test network. The public record keeps ballot choices private.'],
-  ['05-results', 'Review results', 'Filter the rankings by office. Turnout still covers the entire election, with 280 of 400 eligible voters participating.'],
-  ['06-sentiment', 'Analyse feedback', 'Explore 120 fictional responses, then filter for negative feedback about the voting experience.'],
-  ['07-forecast', 'Compare forecasts', 'Compare candidate momentum across four practice rounds. Forecast scores are separate from official vote counts.'],
-];
-
-export default function VoteXTour() {
+export default function ProjectTour({ tour }) {
+  const { name, directory, note, chapters } = tour;
+  const id = useId();
   const dialog = useRef(null);
   const [index, setIndex] = useState(null);
   const [file, title, caption] = chapters[index] ?? [];
@@ -29,14 +21,14 @@ export default function VoteXTour() {
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
           <path fill="currentColor" d="M2 1v12L13 7z" />
         </svg>
-        Explore VoteX
+        Explore {name}
       </button>
-      <dialog ref={dialog} className="vx-tour" aria-labelledby="tour-title"
+      <dialog ref={dialog} className="project-tour" aria-labelledby={id}
         onClose={() => setIndex(null)}
         onClick={e => { if (e.target === e.currentTarget) dialog.current.close(); }}>
         <div className="tour-inner">
           <header>
-            <h2 id="tour-title">VoteX <span>Product tour</span></h2>
+            <h2 id={id}>{name} <span>Product tour</span></h2>
             <button className="tour-close" type="button" aria-label="Close tour"
               onClick={() => dialog.current.close()}>×</button>
           </header>
@@ -51,18 +43,18 @@ export default function VoteXTour() {
                 ))}
               </nav>
               <div className="tour-stage">
-                <video key={file} src={`/votex/tour/${file}.mp4`} poster={`/votex/tour/${file}.jpg`}
-                  aria-label={title} aria-describedby="tour-caption" controls muted playsInline
+                <video key={file} src={`${directory}/${file}.mp4`} poster={`${directory}/${file}.jpg`}
+                  aria-label={title} aria-describedby={id + '-caption'} controls muted playsInline
                   autoPlay={!reducedMotion()} preload="metadata" />
                 <div aria-live="polite" aria-atomic="true">
                   <h3>{title}</h3>
-                  <p id="tour-caption">{caption}</p>
+                  <p id={id + '-caption'}>{caption}</p>
                 </div>
               </div>
             </div>
           )}
           <footer>
-            <span className="label">Simulated election · Fictional data</span>
+            <span className="label">{note}</span>
             <div>
               <button className="pen" type="button" disabled={!index}
                 onClick={() => setIndex(index - 1)}>← Previous</button>

@@ -1,28 +1,27 @@
 import { Link } from 'react-router-dom';
-import { eryysyn, fraud, smaller, votex } from '../data/projects';
+import { eryysyn, fraud, smaller, votex, voteXTour, liwanagTour } from '../data/projects';
 import { certItem, hackathonCert } from '../data/certificates';
 import { useLightbox } from '../lib/shared';
-import AutoVideo from '../components/AutoVideo';
 import Logo from '../components/Logo';
 import Todo from '../components/Todo';
 import Schematic from './Schematic';
-import VoteXTour from '../components/VoteXTour';
+import ProjectTour from '../components/ProjectTour';
 
 function VoteX() {
   const open = useLightbox();
   return (
     <article className="vx">
-      <div className="vx-overview">
+      <div className="project-overview">
         <div>
           <p className="label">{votex.label}</p>
           <h3>VoteX</h3>
           <p>{votex.line}</p>
-          <p className="vx-result"><b>4.06 / 5</b> from 100 students and 10 IT professionals</p>
-          <div className="vx-actions">
-            <VoteXTour />
+          <p className="project-result"><b>4.06 / 5</b> from 100 students and 10 IT professionals</p>
+          <div className="project-actions">
+            <ProjectTour tour={voteXTour} />
             <Link className="pen" to="/votex">Read case study</Link>
           </div>
-          <p className="vx-access">Sign-in requires a school-issued account. <a href={votex.url}>Visit VoteX ↗</a></p>
+          <p className="project-access">Sign-in requires a school-issued account. <a href={votex.url}>Visit VoteX ↗</a></p>
         </div>
         <button type="button" className="frame zoom" onClick={() => open(votex.dashboard)}
           aria-label="Enlarge the VoteX election dashboard">
@@ -34,6 +33,35 @@ function VoteX() {
         <p className="label">React → Node.js REST API → PostgreSQL</p>
       </div>
       <Schematic />
+    </article>
+  );
+}
+
+function Liwanag() {
+  const open = useLightbox();
+  const map = {
+    img: '/liwanag/tour/street-illumination.jpg',
+    title: 'LIWANAG street map with light poles coloured by brightness',
+    meta: 'Balanga City · Demo data',
+    figure: true,
+  };
+  return (
+    <article className="feat project-overview" id="liwanag">
+      <div>
+        <p className="label">Kahanga-Hackathon · Oct 2025</p>
+        <h3>LIWANAG</h3>
+        <p>I built our team’s React dashboard to help Balanga City crews find poorly lit streets. It maps readings from our API down to individual light poles.</p>
+        <p className="project-result"><b>Finalist</b> · 10 of 22 teams selected to present</p>
+        <div className="project-actions">
+          <ProjectTour tour={liwanagTour} />
+          <Link className="pen" to="/liwanag">Read case study</Link>
+        </div>
+        <p className="project-access">We tested the <Link to="/liwanag#numbers">ESP32 sensor</Link> on a short stretch of road. The citywide map uses demo data.</p>
+      </div>
+      <button type="button" className="frame zoom" onClick={() => open(map)}
+        aria-label="Enlarge the LIWANAG street lighting map">
+        <img src={map.img} alt={map.title} width="1248" height="650" loading="lazy" />
+      </button>
     </article>
   );
 }
@@ -168,15 +196,6 @@ function More() {
   const open = useLightbox();
   return (
     <div className="more">
-      <Link className="tile" to="/liwanag">
-        <AutoVideo name="street-illumination" label="LIWANAG: a street's light poles coloured by light level" />
-        <div className="body">
-          <p className="label">Hackathon · Oct 2025 · front end</p>
-          <h3>LIWANAG</h3>
-          <p>A dashboard that shows Balanga City which streets are too dark, down to a single light pole.</p>
-          <span className="go">Read the LIWANAG story</span>
-        </div>
-      </Link>
       <div className="tile">
         <img src={`/certs/${hackathonCert.img}.jpg`} alt="SiKAPTala 2026 certificate of participation" loading="lazy" />
         <div className="body">
@@ -209,6 +228,7 @@ export default function Projects({ roadmap }) {
         <p className="intro">Explore the apps I’ve built, the decisions behind them and the code I’ve shared.</p>
       </div>
       <VoteX />
+      <Liwanag />
       <Fraud />
       <Eryysyn roadmap={roadmap} />
       <More />

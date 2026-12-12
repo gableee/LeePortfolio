@@ -1,5 +1,5 @@
-body:has(.vx-tour[open]) { overflow: hidden; }
-.vx-tour {
+body:has(.project-tour[open]) { overflow: hidden; }
+.project-tour {
   margin: auto;
   width: min(1160px, 96vw);
   max-width: none;
@@ -11,18 +11,18 @@ body:has(.vx-tour[open]) { overflow: hidden; }
   border-radius: 16px;
   overscroll-behavior: contain;
 }
-.vx-tour::backdrop { background: rgb(8 14 24 / 78%); }
+.project-tour::backdrop { background: rgb(8 14 24 / 78%); }
 .tour-inner { padding: 0 24px; }
-.vx-tour header, .vx-tour footer {
+.project-tour header, .project-tour footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   padding: 14px 0;
 }
-.vx-tour header { border-bottom: 1px solid var(--line); }
-.vx-tour h2 { font-size: 23px; }
-.vx-tour h2 span {
+.project-tour header { border-bottom: 1px solid var(--line); }
+.project-tour h2 { font-size: 23px; }
+.project-tour h2 span {
   padding-left: 12px;
   margin-left: 6px;
   border-left: 1px solid var(--line-2);
@@ -30,7 +30,7 @@ body:has(.vx-tour[open]) { overflow: hidden; }
   letter-spacing: normal;
   color: var(--ink-2);
 }
-.tour-close, .vx-tour nav button {
+.tour-close, .project-tour nav button {
   border: none;
   border-radius: 7px;
   background: transparent;
@@ -40,8 +40,8 @@ body:has(.vx-tour[open]) { overflow: hidden; }
 }
 .tour-close { width: 44px; font: 28px/1 var(--sans); }
 .tour-layout { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 24px; padding: 20px 0; }
-.vx-tour nav { display: grid; align-content: start; gap: 6px; }
-.vx-tour nav button {
+.project-tour nav { display: grid; align-content: start; gap: 6px; }
+.project-tour nav button {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -49,9 +49,9 @@ body:has(.vx-tour[open]) { overflow: hidden; }
   font: 500 15px var(--sans);
   text-align: left;
 }
-.vx-tour nav .mono { font-size: 13px; }
-.tour-close:hover, .vx-tour nav button:hover { background: var(--line); }
-.vx-tour nav [aria-current="step"] { background: var(--hl); color: var(--hl-ink); font-weight: 600; }
+.project-tour nav .mono { font-size: 13px; }
+.tour-close:hover, .project-tour nav button:hover { background: var(--line); }
+.project-tour nav [aria-current="step"] { background: var(--hl); color: var(--hl-ink); font-weight: 600; }
 .tour-stage video {
   display: block;
   width: 100%;
@@ -64,18 +64,18 @@ body:has(.vx-tour[open]) { overflow: hidden; }
 .tour-stage video:fullscreen { max-height: none; border: 0; border-radius: 0; }
 .tour-stage h3 { font-size: 22px; margin: 16px 0 6px; }
 .tour-stage p { font-size: 16px; line-height: 1.5; color: var(--ink-2); min-height: 3em; }
-.vx-tour footer { border-top: 1px solid var(--line); }
-.vx-tour footer div { display: flex; gap: 10px; }
-.vx-tour footer .pen { min-height: 44px; min-width: 116px; }
-.vx-tour .pen:disabled { cursor: default; color: var(--ink-2); border-color: var(--line); background: transparent; }
+.project-tour footer { border-top: 1px solid var(--line); }
+.project-tour footer div { display: flex; gap: 10px; }
+.project-tour footer .pen { min-height: 44px; min-width: 116px; }
+.project-tour .pen:disabled { cursor: default; color: var(--ink-2); border-color: var(--line); background: transparent; }
 @media (max-width: 900px) {
   .tour-inner { padding: 0 14px; }
   .tour-layout { display: block; padding: 12px 0 16px; }
-  .vx-tour nav { grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 12px; }
-  .vx-tour nav button { padding: 0; justify-content: center; }
-  .vx-tour nav button span:last-child { display: none; }
-  .vx-tour footer { flex-direction: column-reverse; }
-  .vx-tour footer div { width: 100%; justify-content: space-between; }
-  .vx-tour footer .label { font-size: 12px; text-align: center; }
-  .vx-tour header { padding: 6px 0; }
+  .project-tour nav { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-bottom: 12px; }
+  .project-tour nav button { padding: 0; justify-content: center; }
+  .project-tour nav button span:last-child { display: none; }
+  .project-tour footer { flex-direction: column-reverse; }
+  .project-tour footer div { width: 100%; justify-content: space-between; }
+  .project-tour footer .label { font-size: 12px; text-align: center; }
+  .project-tour header { padding: 6px 0; }
 }

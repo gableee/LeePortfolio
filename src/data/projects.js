@@ -80,3 +80,31 @@ export const eryysyn = {
 export const smaller = [
   { name: 'Studystreak', url: 'https://github.com/gableee/Studystreak', text: 'A study app I built for Software Engineering 1. Upload a PDF, slide deck or document, and an AI service turns it into summaries, quizzes and flashcards. Also has a Pomodoro timer that saves each session. I stopped building it after the course', meta: 'React · Python · Sept–Nov 2025 · course prototype' },
 ];
+
+export const voteXTour = {
+  name: 'VoteX',
+  directory: '/votex/tour',
+  note: 'Simulated election · Fictional data',
+  chapters: [
+    ['01-platform', 'Discover VoteX', 'Follow the voter path from the homepage to the school sign-in screen.'],
+    ['02-candidates', 'Compare candidates', 'Browse both offices, then compare the presidential candidates’ proposals for library hours and budget transparency.'],
+    ['03-cast-ballot', 'Cast a ballot', 'Choose a president and vice president, review both selections and submit a simulated ballot.'],
+    ['04-receipt-verification', 'Verify a receipt', 'Follow one sample receipt from pending to confirmed on a local Hardhat test network. The public record keeps ballot choices private.'],
+    ['05-results', 'Review results', 'Filter the rankings by office. Turnout still covers the entire election, with 280 of 400 eligible voters participating.'],
+    ['06-sentiment', 'Analyse feedback', 'Explore 120 fictional responses, then filter for negative feedback about the voting experience.'],
+    ['07-forecast', 'Compare forecasts', 'Compare candidate momentum across four practice rounds. Forecast scores are separate from official vote counts.'],
+  ],
+};
+
+export const liwanagTour = {
+  name: 'LIWANAG',
+  directory: '/liwanag/tour',
+  note: 'Hackathon prototype · Citywide demo data',
+  chapters: [
+    ['barangay-selection', 'Choose a barangay', 'Start with Balanga City and select a barangay to see the streets covered by the lighting survey.'],
+    ['street-illumination', 'Map street lighting', 'Switch between street and satellite views. The coloured markers show how light levels vary along each road.'],
+    ['street-selection', 'Inspect a light pole', 'Zoom in and point to a pole to read the light level in lux. Compare neighbouring poles to see how far a dark stretch extends.'],
+    ['dashboard-and-analytics', 'Review coverage', 'Check lighting trends across the city, then compare barangays to decide where to inspect first.'],
+    ['luxor', 'Ask Luxor', 'Ask about street lighting across Balanga City. Luxor summarises average brightness and peak readings in plain language.'],
+  ],
+};
