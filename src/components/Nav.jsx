@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 import { store } from '../lib/shared';
@@ -21,6 +21,7 @@ export default function Nav({ links, spy = false, progress = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [current, setCurrent] = useState(null);
   const bar = useRef(null);
+  const indicator = useRef(null);
   const [open, setOpen] = useState(false);
   const menuButton = useRef(null);
   const nav = useRef(null);
@@ -35,24 +36,45 @@ export default function Nav({ links, spy = false, progress = false }) {
   }, [open]);
 
   useEffect(() => {
+    const sections = spy ? links.map(l => document.getElementById(l.href.slice(1))).filter(Boolean) : [];
     const on = () => {
       setScrolled(scrollY > 8);
+      if (spy) {
+        const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const threshold = Math.min(innerHeight * .42, 320);
+        const active = atBottom ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top <= threshold);
+        setCurrent(active?.id ?? null);
+      }
       if (bar.current) {
         const max = document.documentElement.scrollHeight - innerHeight;
         bar.current.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
       }
     };
     addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
     on();
-    return () => removeEventListener('scroll', on);
-  }, []);
-
-  useEffect(() => {
-    if (!spy) return;
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setCurrent(e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
-    links.forEach(l => { const el = l.href.startsWith('#') && document.getElementById(l.href.slice(1)); if (el) io.observe(el); });
-    return () => io.disconnect();
+    return () => {
+      removeEventListener('scroll', on);
+      removeEventListener('resize', on);
+    };
   }, [spy, links]);
+
+  useLayoutEffect(() => {
+    if (!spy) return;
+    const line = indicator.current;
+    const active = nav.current.querySelector('a[aria-current]');
+    if (!active) return;
+    const align = () => {
+      line.style.transform = `translateX(${active.offsetLeft}px)`;
+      line.style.width = `${active.offsetWidth}px`;
+    };
+    align();
+    const observer = new ResizeObserver(align);
+    observer.observe(line.parentElement);
+    observer.observe(active.parentElement);
+    observer.observe(active);
+    return () => observer.disconnect();
+  }, [spy, current]);
 
   return (
     <nav ref={nav} className={`nav${scrolled ? ' scrolled' : ''}`}
@@ -75,8 +97,9 @@ export default function Nav({ links, spy = false, progress = false }) {
           {links.map(l => l.href.startsWith('#')
             ? <a key={l.href} href={l.href} aria-current={current === l.href.slice(1) ? 'location' : undefined}>{l.label}</a>
             : <Link key={l.href} to={l.href}>{l.label}</Link>)}
-          <button className="pen" onClick={toggle} aria-pressed={theme === 'dark'}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+          <button className="pen" onClick={toggle}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
         </div>
+        {spy && <span className="nav-indicator" ref={indicator} hidden={!current} aria-hidden="true" />}
         {progress && <span className="progress" ref={bar} aria-hidden="true" />}
       </div>
     </nav>

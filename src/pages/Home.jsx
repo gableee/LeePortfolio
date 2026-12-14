@@ -1,6 +1,4 @@
 import { useEffect } from 'react';
-import { profile } from '../data/profile';
-import useGitHub from '../lib/useGitHub';
 import useEryysyn from '../lib/useEryysyn';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
@@ -16,20 +14,38 @@ const LINKS = ['Projects', 'Skills', 'Journey', 'About', 'GitHub', 'Certificates
   .map(label => ({ label, href: '#' + label.toLowerCase() }));
 
 export default function Home() {
-  const { calendar, commits, updated } = useGitHub(profile.github);
   const roadmap = useEryysyn();
-  useEffect(() => { document.title = `${profile.name} · CS student, ML and full-stack`; }, []);
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const card = entry.target;
+        if (card.matches('h2')) {
+          card.classList.add('draw-rule');
+        } else {
+          const order = [...card.parentElement.children].indexOf(card);
+          card.style.setProperty('--reveal-delay', order * 65 + 'ms');
+          card.classList.add('reveal-card');
+        }
+        observer.unobserve(card);
+      }
+    }, { rootMargin: '0px 0px -7% 0px' });
+    document.querySelectorAll('.sec-head h2, .about .story > h2, footer.site.home h2, .skill-group, .cert-featured button')
+      .forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav links={LINKS} spy />
-      <main className="wrap" id="main">
+      <main className="wrap" id="main" tabIndex={-1}>
         <Hero roadmap={roadmap} />
         <Projects roadmap={roadmap} />
         <Skills />
         <Journey />
         <About />
-        <GitHubActivity calendar={calendar} commits={commits} updated={updated} />
+        <GitHubActivity />
         <Certificates />
       </main>
       <Footer home />

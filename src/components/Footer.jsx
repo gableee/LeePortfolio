@@ -44,6 +44,13 @@ export default function Footer({ title, text, home = false }) {
           <Links home />
         </div>
         <ContactForm />
+        <div className="signoff">
+          <div>
+            <b>© {new Date().getFullYear()} {profile.name}</b>
+            <span>Full-Stack Software Engineer</span>
+          </div>
+          <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
     </footer>
   );

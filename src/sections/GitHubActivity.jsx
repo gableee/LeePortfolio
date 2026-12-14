@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile } from '../data/profile';
-import { ago } from '../lib/useGitHub';
+import useNearViewport from '../lib/useNearViewport';
+import useGitHub, { ago } from '../lib/useGitHub';
 
 const Failed = ({ what }) => (
   <p className="gh-empty">Couldn't load {what} right now. <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">See it on GitHub</a>.</p>
@@ -111,9 +112,11 @@ function Feed({ commits }) {
   );
 }
 
-export default function GitHubActivity({ calendar, commits, updated }) {
+export default function GitHubActivity() {
+  const [section, ready] = useNearViewport();
+  const { calendar, commits, updated } = useGitHub(profile.github, ready);
   return (
-    <section id="github" className="sec">
+    <section id="github" ref={section} className="sec">
       <div className="sec-head">
         <h2>On GitHub</h2>
         <p className="intro">A year of contributions and the latest changes I’ve pushed to public repositories.</p>

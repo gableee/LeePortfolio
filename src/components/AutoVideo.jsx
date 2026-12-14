@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
+import useNearViewport from '../lib/useNearViewport';
 
 // A silent screen recording that plays as soon as it is on screen, with a pause button
 // (a pause control is required for auto-playing media, WCAG 2.2.2).
 // `name` maps to /media/<name>.mp4 with a poster at /frames/<name>.jpg.
 export default function AutoVideo({ name, label, eager = false }) {
   const ref = useRef(null);
+  const [container, ready] = useNearViewport(eager);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
+    if (!v || !ready || !('IntersectionObserver' in window)) return;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const io = new IntersectionObserver(([e]) => {
       if (e.intersectionRatio >= 0.35 && !motion.matches && !userPaused.current) v.play().catch(() => {});
@@ -18,7 +20,7 @@ export default function AutoVideo({ name, label, eager = false }) {
     }, { threshold: 0.35 });
     io.observe(v);
     return () => io.disconnect();
-  }, [name]);
+  }, [name, ready]);
 
   const toggle = () => {
     const v = ref.current;
@@ -27,14 +29,14 @@ export default function AutoVideo({ name, label, eager = false }) {
   };
 
   return (
-    <div className="vid">
+    <div className="vid" ref={container}>
       <video
         key={name}
         ref={ref}
         src={`/media/${name}.mp4`}
-        poster={`/frames/${name}.jpg`}
+        poster={ready ? `/frames/${name}.jpg` : undefined}
         muted loop playsInline
-        preload={eager ? 'auto' : 'none'}
+        preload="none"
         aria-label={label}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}

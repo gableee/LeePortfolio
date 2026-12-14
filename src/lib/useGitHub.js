@@ -133,11 +133,12 @@ export async function loadCommits(user) {
 
 // calendar / commits: undefined while loading, 'error' on failure, otherwise data.
 // A failed refresh keeps the last good data on screen. updated = time of the last good load.
-export default function useGitHub(user) {
+export default function useGitHub(user, enabled) {
   const [calendar, setCalendar] = useState();
   const [commits, setCommits] = useState();
   const [updated, setUpdated] = useState();
   useEffect(() => {
+    if (!enabled) return;
     let live = true;
     const keep = set => () => live && set(prev => (prev && prev !== 'error' ? prev : 'error'));
     const load = () => {
@@ -161,6 +162,6 @@ export default function useGitHub(user) {
     const timer = setInterval(() => { if (visible()) load(); }, POLL);
     document.addEventListener('visibilitychange', onShow);
     return () => { live = false; clearInterval(timer); document.removeEventListener('visibilitychange', onShow); };
-  }, [user]);
+  }, [user, enabled]);
   return { calendar, commits, updated };
 }

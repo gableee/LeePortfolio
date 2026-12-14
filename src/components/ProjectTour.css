@@ -68,14 +68,59 @@ body:has(.project-tour[open]) { overflow: hidden; }
 .project-tour footer div { display: flex; gap: 10px; }
 .project-tour footer .pen { min-height: 44px; min-width: 116px; }
 .project-tour .pen:disabled { cursor: default; color: var(--ink-2); border-color: var(--line); background: transparent; }
-@media (max-width: 900px) {
+@keyframes tour-film { from { opacity: .68; } }
+@keyframes tour-caption { from { opacity: .55; translate: 0 4px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .project-tour[open] { animation: inspect .18s ease-out; }
+  .tour-stage video { animation: tour-film .19s ease-out; }
+  .tour-stage [aria-live] > div { animation: tour-caption .23s ease-out; }
+  .project-tour nav button { transition: color .15s, background-color .15s, transform .12s; }
+  .project-tour .tour-close { transition: transform .12s; }
+  .tour-inner button:enabled:active { transform: scale(.97); }
+}
+@media (max-width: 900px), (max-height: 500px) {
+  .tour-stage { display: flex; flex-direction: column; }
+  .project-tour footer .pen { min-width: 0; }
   .tour-inner { padding: 0 14px; }
   .tour-layout { display: block; padding: 12px 0 16px; }
   .project-tour nav { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-bottom: 12px; }
   .project-tour nav button { padding: 0; justify-content: center; }
-  .project-tour nav button span:last-child { display: none; }
+  .project-tour nav button span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .project-tour footer { flex-direction: column-reverse; }
   .project-tour footer div { width: 100%; justify-content: space-between; }
   .project-tour footer .label { font-size: 12px; text-align: center; }
   .project-tour header { padding: 6px 0; }
+}
+
+@media (max-width: 360px) and (max-height: 600px) {
+  .tour-stage h3 { margin-top: 10px; font-size: 20px; }
+  .tour-stage p { font-size: 15px; line-height: 1.4; }
+  .project-tour footer { padding: 8px 0; gap: 6px; }
+}
+
+/* Keep the caption alongside the film on short screens. */
+@media (min-width: 560px) and (max-height: 500px) {
+  .project-tour header { padding: 0; }
+  .project-tour h2 { font-size: 19px; }
+  .tour-layout { padding: 4px 0 8px; }
+  .project-tour nav { margin-bottom: 6px; }
+  .tour-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 38%);
+    gap: 16px;
+    align-items: center;
+  }
+  .tour-stage video { max-height: calc(96dvh - 168px); }
+  .tour-stage h3 { font-size: 18px; margin: 0 0 6px; }
+  .tour-stage p { font-size: 14px; line-height: 1.4; min-height: 0; }
+  .project-tour footer { flex-direction: row; padding: 5px 0; }
+  .project-tour footer .label { text-align: left; }
+  .project-tour footer div { width: auto; flex-shrink: 0; }
 }

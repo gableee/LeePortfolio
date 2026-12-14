@@ -37,8 +37,8 @@ export default function ProjectTour({ tour }) {
               <nav aria-label="Tour chapters">
                 {chapters.map(([id, name], i) => (
                   <button key={id} type="button" aria-current={index === i ? 'step' : undefined}
-                    aria-label={`${i + 1}. ${name}`} onClick={() => setIndex(i)}>
-                    <span className="mono">0{i + 1}</span><span>{name}</span>
+                    onClick={() => setIndex(i)}>
+                    <span className="mono">0{i + 1}</span>{' '}<span>{name}</span>
                   </button>
                 ))}
               </nav>
@@ -47,8 +47,10 @@ export default function ProjectTour({ tour }) {
                   aria-label={title} aria-describedby={id + '-caption'} controls muted playsInline
                   autoPlay={!reducedMotion()} preload="metadata" />
                 <div aria-live="polite" aria-atomic="true">
-                  <h3>{title}</h3>
-                  <p id={id + '-caption'}>{caption}</p>
+                  <div key={file}>
+                    <h3>{title}</h3>
+                    <p id={id + '-caption'}>{caption}</p>
+                  </div>
                 </div>
               </div>
             </div>

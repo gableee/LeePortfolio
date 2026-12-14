@@ -52,14 +52,14 @@ export default function Schematic() {
                 tabIndex={0}
                 role="button"
                 aria-pressed={i === pinned}
-                aria-label={`${m.title}: ${m.sub}`}
+                aria-label={`${m.title} ${m.sub}`}
                 onPointerEnter={e => hover(e, i)}
                 onPointerLeave={() => clearTimeout(timer.current)}
                 onClick={() => pin(i)}
                 onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(i); } }}
               >
                 <rect x={m.x} y={m.y} width={W} height={H} />
-                <text className="t" x={m.x + 14} y={m.y + 28}>{m.title}</text>
+                <text className="t" x={m.x + 14} y={m.y + 28}>{m.title} </text>
                 <text className="s" x={m.x + 14} y={m.y + 49}>{m.short ?? m.sub}</text>
               </g>
             ))}

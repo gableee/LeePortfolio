@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import AutoVideo from './AutoVideo';
 
 // Tabs that swap one shared video. steps: [{ video, tag, title, caption }]
 export default function Stepper({ label, steps }) {
   const [i, setI] = useState(0);
   const tabs = useRef([]);
+  const id = useId();
   const go = (n, focus) => {
     const next = (n + steps.length) % steps.length;
     setI(next);
@@ -12,7 +13,8 @@ export default function Stepper({ label, steps }) {
   };
   const onKey = (e, j) => {
     const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (k) { e.preventDefault(); go(j + k, true); }
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? steps.length - 1 : k ? j + k : null;
+    if (next !== null) { e.preventDefault(); go(next, true); }
   };
   const s = steps[i];
   return (
@@ -23,6 +25,8 @@ export default function Stepper({ label, steps }) {
             key={st.video}
             ref={el => { tabs.current[j] = el; }}
             role="tab"
+            id={`${id}-tab-${j}`}
+            aria-controls={id}
             aria-selected={i === j}
             tabIndex={i === j ? 0 : -1}
             onClick={() => go(j)}
@@ -32,8 +36,10 @@ export default function Stepper({ label, steps }) {
           </button>
         ))}
       </div>
-      <div className="frame"><AutoVideo name={s.video} label={s.caption} /></div>
-      <p className="cap" aria-live="polite">{s.caption}</p>
+      <div id={id} role="tabpanel" aria-labelledby={`${id}-tab-${i}`}>
+        <div className="frame"><AutoVideo name={s.video} label={s.caption} /></div>
+        <p className="cap" aria-live="polite">{s.caption}</p>
+      </div>
     </div>
   );
 }

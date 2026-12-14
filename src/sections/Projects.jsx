@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { eryysyn, fraud, smaller, votex, voteXTour, liwanagTour } from '../data/projects';
 import { certItem, hackathonCert } from '../data/certificates';
@@ -124,6 +125,32 @@ function CrossValidation() {
 
 function Fraud() {
   const open = useLightbox();
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 640px)').matches);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 640px)');
+    const update = () => setMobile(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  const chart = (
+    <figure className="card fx-card">
+      <p className="label">What the data showed</p>
+      <h4>Fraud peaks at 2 AM</h4>
+      <img src="/fraud/fraud-rate-by-hour.jpg" width="1400" height="494" alt="Bar chart of fraud rate by hour of day from my EDA notebook. The rate peaks at 2 AM at about 1.7 percent." loading="lazy" />
+      <figcaption className="fx-note">From my EDA notebook. The fraud rate hits 1.71% at 2 AM against 0.17% overall, so I engineered an hour-of-day feature.</figcaption>
+    </figure>
+  );
+  const methodology = (
+    <>
+      <CrossValidation />
+      <ol className="pipeline" aria-label="Pipeline steps">
+        {fraud.pipeline.map(p => <li key={p.step}><Logo name={p.icon} /><b>{p.step}</b><span>{p.how}</span></li>)}
+      </ol>
+    </>
+  );
+
   return (
     <article className="feat" id="fraud">
       <div className="vx-head">
@@ -143,12 +170,7 @@ function Fraud() {
           </div>
           <p className="fx-note">492 frauds in 284,807 transactions. A model that always says "legit" is 99.83% accurate and catches nothing, so I optimised for AUPRC instead of accuracy.</p>
         </div>
-        <figure className="card fx-card">
-          <p className="label">What the data showed</p>
-          <h4>Fraud peaks at 2 AM</h4>
-          <img src="/fraud/fraud-rate-by-hour.jpg" alt="Bar chart of fraud rate by hour of day from my EDA notebook. The rate peaks at 2 AM at about 1.7 percent." loading="lazy" />
-          <figcaption className="fx-note">From my EDA notebook. The fraud rate hits 1.71% at 2 AM against 0.17% overall, so I engineered an hour-of-day feature.</figcaption>
-        </figure>
+        {!mobile && chart}
         <div className="card fx-card">
           <p className="label">The trade-off</p>
           <h4>Where to draw the line</h4>
@@ -158,10 +180,13 @@ function Fraud() {
           <button className="linkbtn" onClick={() => open({ ...fraud.prCurve, figure: true })}>See the precision-recall curve</button>
         </div>
       </div>
-      <CrossValidation />
-      <ol className="pipeline" aria-label="Pipeline steps">
-        {fraud.pipeline.map(p => <li key={p.step}><Logo name={p.icon} /><b>{p.step}</b><span>{p.how}</span></li>)}
-      </ol>
+      {mobile ? (
+        <details className="fraud-details">
+          <summary>Data, validation and deployment</summary>
+          {chart}
+          {methodology}
+        </details>
+      ) : methodology}
     </article>
   );
 }
